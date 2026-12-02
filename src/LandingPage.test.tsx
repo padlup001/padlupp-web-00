@@ -101,3 +101,11 @@ describe("campaign links", () => {
     }
   });
 });
+
+describe("cookie banner", () => {
+  it("is not shown off the live site, and no analytics loads", () => {
+    render(<LandingPage />);
+    expect(screen.queryByRole("region", { name: "Cookies" })).toBeNull();
+    expect(document.querySelector('script[src*="googletagmanager"]')).toBeNull();
+  });
+});
