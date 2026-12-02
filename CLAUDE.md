@@ -45,7 +45,11 @@ Vitest + Testing Library. Path alias `@` → `src`. (GSAP is still in
   `src/LandingPage.test.tsx` if you add or remove one.
 - `src/appLinks.ts` — links into the web app; covered by tests.
 - `src/assets/images/`, `public/` — images and logo.
-- `index.html` — page title, meta tags and the Google Analytics tag.
+- `index.html` — page title and meta tags.
+- `src/analytics.ts` + `src/components/CookieBanner.tsx` — Google Analytics (GA4),
+  loaded only after the visitor accepts cookies. The choice is a `padlupp_consent`
+  cookie on `.padlupp.com`, shared with the web app; do not add tracking tags to
+  `index.html`.
 
 ## Conventions
 
