@@ -25,7 +25,7 @@ const ROW_TWO = [
 const ACTIVITY: { icon: LucideIcon; tone: string; who: string; what: string; where: string }[] = [
   { icon: UserPlus, tone: "bg-sky-500", who: "Kemi", what: "joined", where: "AI Upskilling" },
   { icon: ThumbsUp, tone: "bg-emerald-500", who: "Tunde", what: "checked in, confirmed by 4 paddies", where: "" },
-  { icon: Users, tone: "bg-brand-purple", who: "New Paddie Pod:", what: "", where: "Run a 5K by March" },
+  { icon: Users, tone: "bg-brand-purple", who: "New Paddie Pod:", what: "", where: "Run 1K this weekend" },
   { icon: Trophy, tone: "bg-amber-500", who: "Ada's pod", what: "finished", where: "Build a study-buddy chatbot" },
   { icon: BarChart3, tone: "bg-brand-blue", who: "Ife", what: "voted in a poll in", where: "Exam Prep" },
   { icon: Award, tone: "bg-fuchsia-500", who: "Dayo", what: "earned the", where: "Showed Up badge" },
