@@ -6,8 +6,8 @@ Its *Sign in* / *Sign up* buttons link to the web app at
 backend API are separate repositories.
 
 **Nothing deploys this repository automatically.** A merged change goes live
-only when someone uploads a new build to the server. Never push to `main`;
-work on a branch and open a pull request.
+only when someone uploads a new build to the server (steps in `DEPLOYING.md`).
+Never push to `main`; work on a branch and open a pull request.
 
 ## Commands
 

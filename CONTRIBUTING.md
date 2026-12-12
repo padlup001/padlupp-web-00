@@ -24,7 +24,8 @@ All three run on one DigitalOcean server behind Nginx.
 2. **Wait for the green tick.** The *Checks* workflow runs the tests and the
    production build on every pull request.
 3. **Merging does not publish the site.** Nothing deploys this repository
-   automatically; whoever manages the server uploads a new build. Tell them
+   automatically; whoever manages the server uploads a new build
+   (see [DEPLOYING.md](DEPLOYING.md)). Tell them
    when a change is merged and ready to go live.
 4. **Never commit secrets.** Anything in this site is visible to every
    visitor, so it must not contain API secret keys.
