@@ -91,7 +91,7 @@ const ChatFrame: FC<{ title: string; meta: string; icon: LucideIcon; children: R
 /* ------------------------------------------------------------------ */
 
 const GroupChatMock: FC = () => (
-  <ChatFrame title="AI Learning" meta="Group chat · 1,240 members" icon={MessageCircle}>
+  <ChatFrame title="AI Upskilling" meta="Group chat · 1,240 members" icon={MessageCircle}>
     <Bubble name="Ada" tone="bg-sky-500">
       Who wants to build a small AI project with me over the next two weeks?
     </Bubble>
@@ -186,7 +186,7 @@ const POD_LAYERS: { label: string; body: ReactNode }[] = [
     body: (
       <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-brand-blue to-brand-purple p-4 text-white">
         <div>
-          <p className="text-[10px] font-semibold tracking-wide uppercase opacity-80">From AI Learning</p>
+          <p className="text-[10px] font-semibold tracking-wide uppercase opacity-80">From AI Upskilling</p>
           <p className="mt-0.5 text-base font-bold">Build a study-buddy chatbot</p>
         </div>
         <div className="flex gap-1.5 text-[11px]">

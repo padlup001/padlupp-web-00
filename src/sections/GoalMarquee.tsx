@@ -4,7 +4,7 @@ import { Reveal } from "../components/motion";
 import { cn } from "../utils/cn";
 
 const ROW_ONE = [
-  "AI Learning",
+  "AI Upskilling",
   "Job Hunting",
   "Fitness",
   "Exam Prep",
