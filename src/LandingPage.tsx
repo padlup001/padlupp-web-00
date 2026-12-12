@@ -3,6 +3,7 @@ import { MotionConfig } from "framer-motion";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { BackToTop } from "./components/BackToTop";
+import { CookieBanner } from "./components/CookieBanner";
 import { Hero } from "./sections/Hero";
 import { GoalMarquee } from "./sections/GoalMarquee";
 import { CoreLoop } from "./sections/CoreLoop";
@@ -42,6 +43,7 @@ export const LandingPage: FC = () => (
       </main>
       <Footer />
       <BackToTop />
+      <CookieBanner />
     </div>
   </MotionConfig>
 );
