@@ -39,15 +39,17 @@ export const Hero: FC = () => {
         >
 
           <h1 className="text-[2.6rem] leading-[1.05] font-extrabold tracking-tight text-ink sm:text-6xl lg:text-7xl">
-            <Word index={0}>Chat.</Word>{" "}
+            <Word index={0}>Big</Word>{" "}
             <Word index={1}>
               <span className="relative inline-block">
-                Commit.
+                goals
                 <ScribbleUnderline delay={0.9} className="-bottom-[0.12em] h-[0.28em]" />
               </span>
+              ?
             </Word>{" "}
-            <Word index={2}>
-              <span className="text-gradient motion-safe:animate-gradient-pan">Check in.</span>
+            <Word index={2}>You're</Word> <Word index={3}>not</Word>{" "}
+            <Word index={4}>
+              <span className="text-gradient motion-safe:animate-gradient-pan">alone</span>
             </Word>
           </h1>
 

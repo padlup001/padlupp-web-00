@@ -45,7 +45,7 @@ const BeforeChat: FC = () => (
   <div className="flex h-full flex-col bg-[#ece8e1] text-slate-700">
     <Header title="Running crew 🏃" meta="8 members · 247 unread" tone="bg-slate-400" />
     <div className="flex flex-1 flex-col gap-3 p-4">
-      <Msg name="Kemi" tone="bg-slate-400" muted>We should totally run a 5K together this year</Msg>
+      <Msg name="Kemi" tone="bg-slate-400" muted>We should totally do a 1K run together sometime</Msg>
       <Msg name="Dayo" tone="bg-slate-400" muted>yesss I'm in 🔥</Msg>
       <Msg name="Ife" tone="bg-slate-400" muted>fr this time 😂</Msg>
       <p className="my-1 self-center rounded-full bg-black/5 px-3 py-1 text-[11px] text-slate-500">3 weeks later</p>
@@ -62,20 +62,20 @@ const AfterChat: FC = () => (
   <div className="flex h-full flex-col bg-gradient-to-b from-blue-50 to-white text-ink">
     <Header title="Running crew 🏃" meta="Padlupp group chat · 1,240 members" tone="bg-gradient-to-br from-brand-blue to-brand-purple" />
     <div className="flex flex-1 flex-col gap-3 p-4">
-      <Msg name="Kemi" tone="bg-sky-500">Who wants to run a 5K by March?</Msg>
+      <Msg name="Kemi" tone="bg-sky-500">Who wants to run 1K this weekend?</Msg>
       <div className="ml-9 flex gap-1.5 text-[11px]">
         <span className="rounded-full bg-white px-2 py-0.5 ring-1 ring-slate-200">🙋 9</span>
         <span className="rounded-full bg-white px-2 py-0.5 ring-1 ring-slate-200">🔥 14</span>
       </div>
       <div className="ml-9 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-purple p-3 text-white shadow-lg">
         <p className="text-[10px] font-semibold tracking-wide uppercase opacity-80">New task · Paddie Pod created</p>
-        <p className="mt-0.5 text-sm font-bold">Run a 5K by March</p>
+        <p className="mt-0.5 text-sm font-bold">Run 1K this weekend</p>
         <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
           <span className="flex items-center gap-1 rounded-md bg-white/15 px-1.5 py-1">
             <Users className="size-3" /> 5 of 8 joined
           </span>
           <span className="flex items-center gap-1 rounded-md bg-white/15 px-1.5 py-1">
-            <CalendarClock className="size-3" /> Weekly check-ins
+            <CalendarClock className="size-3" /> Check-in on Sunday
           </span>
         </div>
       </div>
