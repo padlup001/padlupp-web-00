@@ -391,7 +391,6 @@ export const CoreLoop: FC = () => {
     <section aria-label="Group chats, Paddie Pods and check-ins" className="relative pt-20 pb-20 sm:pt-28 sm:pb-28">
       <div className={CONTAINER}>
         <SectionHeading
-          eyebrow="The new Padlupp"
           title={
             <>
               From conversation to <span className="text-gradient motion-safe:animate-gradient-pan">commitment</span>
