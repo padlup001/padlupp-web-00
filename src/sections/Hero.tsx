@@ -37,18 +37,6 @@ export const Hero: FC = () => {
           style={reduce ? undefined : { y: textY, opacity: textOpacity }}
           className="text-center lg:text-left"
         >
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 backdrop-blur sm:text-sm"
-          >
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full rounded-full bg-brand-blue opacity-60 motion-safe:animate-ping-slow" />
-              <span className="relative inline-flex size-2 rounded-full bg-brand-blue" />
-            </span>
-            New: Group Chats, Paddie Pods and Check-ins
-          </motion.p>
 
           <h1 className="text-[2.6rem] leading-[1.05] font-extrabold tracking-tight text-ink sm:text-6xl lg:text-7xl">
             <Word index={0}>Chat.</Word>{" "}
