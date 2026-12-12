@@ -45,7 +45,6 @@ export const WhyPadlupp: FC = () => {
         <div>
           <SectionHeading
             align="left"
-            eyebrow="Why Padlupp"
             title={
               <>
                 Why{" "}

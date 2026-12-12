@@ -35,7 +35,7 @@ export const HowItWorks: FC = () => {
         <SectionHeading
           eyebrow="How it works"
           title="From group chat to goal done"
-          sub="Three steps from \u201cwho\u2019s in?\u201d to \u201cwe did it\u201d."
+          sub="Three steps from “who’s in?” to “we did it”."
         />
 
         <motion.ol

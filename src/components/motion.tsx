@@ -100,12 +100,11 @@ export const SectionHeading: FC<SectionHeadingProps> = ({
     )}
   >
     {eyebrow && (
-      <motion.p
-        variants={fadeUp}
-        className="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue ring-1 ring-blue-100"
-      >
-        <span className="size-1.5 rounded-full bg-gradient-to-r from-brand-blue to-brand-purple" />
-        {eyebrow}
+      <motion.p variants={fadeUp} className="mb-3 text-base font-bold text-brand-purple sm:text-lg">
+        {/* A loose highlighter stroke behind the label, in the same hand-drawn spirit as ScribbleUnderline. */}
+        <span className="inline-block -rotate-1 bg-[linear-gradient(to_top,transparent_6%,rgb(78_146_244/0.22)_6%,rgb(78_146_244/0.22)_55%,transparent_55%)] px-1">
+          {eyebrow}
+        </span>
       </motion.p>
     )}
     <motion.h2

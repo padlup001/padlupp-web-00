@@ -47,7 +47,6 @@ export const Community: FC = () => {
         <div className="text-center lg:text-left">
           <SectionHeading
             align="left"
-            eyebrow="Community"
             title={
               <>
                 Your Goals. Your People. One Powerful Community<span className="text-brand-blue">.</span>

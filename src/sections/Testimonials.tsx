@@ -83,7 +83,7 @@ export const Testimonials: FC = () => {
   return (
     <section ref={sectionRef} id="testimonials" className="relative overflow-hidden py-20 sm:py-28">
       <div className={CONTAINER}>
-        <SectionHeading eyebrow="Stories" title="What everyone says" />
+        <SectionHeading title="What everyone says" />
 
         <Reveal className="mx-auto mt-12 max-w-3xl sm:mt-16" delay={0.1}>
           <div

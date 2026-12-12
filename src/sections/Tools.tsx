@@ -33,7 +33,6 @@ export const Tools: FC = () => (
     <div aria-hidden="true" className="absolute top-1/3 left-1/2 -z-10 h-[28rem] w-[min(60rem,100%)] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-blue/15 to-brand-purple/15 blur-3xl" />
     <div className={CONTAINER}>
       <SectionHeading
-        eyebrow="And there\u2019s more"
         title="All the tools you already love"
         sub="Group chats and Paddie Pods come first now, and everything else is still here."
       />
