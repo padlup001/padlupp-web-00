@@ -1,5 +1,5 @@
-import type { FC, ReactNode } from "react";
-import { motion } from "framer-motion";
+import type { FC, PointerEvent, ReactNode } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { cn } from "../utils/cn";
 
 type CtaLinkProps = {
@@ -30,20 +30,55 @@ const sizes = {
   lg: "px-7 py-3.5 text-base sm:px-8 sm:py-4 sm:text-lg",
 };
 
+/** How far the button follows the cursor, as a share of the pointer's offset from its centre. */
+const PULL = 0.3;
+const MAX_SHIFT = 10;
+
 export const CtaLink: FC<CtaLinkProps> = ({
   href,
   children,
   variant = "primary",
   size = "md",
   className,
-}) => (
-  <motion.a
-    href={href}
-    whileHover={{ y: -2 }}
-    whileTap={{ scale: 0.97 }}
-    transition={{ type: "spring", stiffness: 400, damping: 25 }}
-    className={cn(base, variants[variant], sizes[size], className)}
-  >
-    <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
-  </motion.a>
-);
+}) => {
+  // Magnetic pull towards a mouse pointer; touch and reduced motion get a plain button.
+  const reduce = useReducedMotion();
+  const spring = { stiffness: 260, damping: 18, mass: 0.6 };
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const x = useSpring(mx, spring);
+  const y = useSpring(my, spring);
+  const labelX = useTransform(x, (v) => v * 0.4);
+  const labelY = useTransform(y, (v) => v * 0.4);
+
+  const clamp = (v: number) => Math.max(-MAX_SHIFT, Math.min(MAX_SHIFT, v));
+  const onMove = (e: PointerEvent<HTMLAnchorElement>) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    mx.set(clamp((e.clientX - (rect.left + rect.width / 2)) * PULL));
+    my.set(clamp((e.clientY - (rect.top + rect.height / 2)) * PULL));
+  };
+  const onLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  return (
+    <motion.a
+      href={href}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      style={reduce ? undefined : { x, y }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+      className={cn(base, variants[variant], sizes[size], className)}
+    >
+      <motion.span
+        style={reduce ? undefined : { x: labelX, y: labelY }}
+        className="relative z-10 inline-flex items-center gap-2"
+      >
+        {children}
+      </motion.span>
+    </motion.a>
+  );
+};

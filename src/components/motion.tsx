@@ -1,5 +1,5 @@
 import type { FC, PointerEvent, ReactNode } from "react";
-import { useId } from "react";
+import { Children, Fragment, isValidElement, useId } from "react";
 import { motion, type Variants } from "framer-motion";
 import { cn } from "../utils/cn";
 
@@ -73,6 +73,44 @@ export const ScribbleUnderline: FC<{ delay?: number; className?: string }> = ({
   );
 };
 
+const wordRise: Variants = {
+  hidden: { y: "110%" },
+  show: { y: 0, transition: { duration: 0.8, ease: EASE } },
+};
+
+/** One masked word (or an inline element kept whole) that rises into place. */
+const MaskedWord: FC<{ children: ReactNode }> = ({ children }) => (
+  <span className="-mb-[0.18em] inline-block overflow-hidden pb-[0.18em] align-bottom">
+    <motion.span variants={wordRise} className="inline-block">
+      {children}
+    </motion.span>
+  </span>
+);
+
+/**
+ * Splits a heading into words for a staggered reveal. Plain text is split on spaces;
+ * styled spans (gradient text, scribbles) stay whole so their effects keep working.
+ */
+export function splitWords(node: ReactNode, key = "w"): ReactNode[] {
+  const out: ReactNode[] = [];
+  Children.toArray(node).forEach((child, i) => {
+    const k = `${key}-${i}`;
+    if (typeof child === "string" || typeof child === "number") {
+      String(child)
+        .split(/(\s+)/)
+        .forEach((part, j) => {
+          if (!part) return;
+          out.push(/^\s+$/.test(part) ? " " : <MaskedWord key={`${k}-${j}`}>{part}</MaskedWord>);
+        });
+    } else if (isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment) {
+      out.push(...splitWords(child.props.children, k));
+    } else {
+      out.push(<MaskedWord key={k}>{child}</MaskedWord>);
+    }
+  });
+  return out;
+}
+
 type SectionHeadingProps = {
   eyebrow?: string;
   title: ReactNode;
@@ -108,10 +146,10 @@ export const SectionHeading: FC<SectionHeadingProps> = ({
       </motion.p>
     )}
     <motion.h2
-      variants={fadeUp}
+      variants={stagger(0.06)}
       className="text-[2rem] leading-[1.15] font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl"
     >
-      {title}
+      {splitWords(title)}
     </motion.h2>
     {sub && (
       <motion.p variants={fadeUp} className="mt-4 text-base leading-relaxed text-muted sm:text-lg">

@@ -25,6 +25,7 @@ import {
 import { CONTAINER, EASE, SectionHeading, VIEWPORT, fadeUp, stagger } from "../components/motion";
 import { cn } from "../utils/cn";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { HoloBadge } from "../components/HoloBadge";
 
 /* ------------------------------------------------------------------ */
 /* Small building blocks for the chat mock-ups                         */
@@ -256,34 +257,38 @@ const PodMock: FC<{ progress?: MotionValue<number> }> = ({ progress }) => {
 };
 
 const CheckInMock: FC = () => (
-  <ChatFrame title="Build an AI chatbot" meta="Paddie Pod · check-in day" icon={ShieldCheck}>
-    <motion.div variants={fadeUp} className="rounded-2xl bg-amber-50 p-3 text-[12px] text-amber-900 ring-1 ring-amber-200">
-      <p className="font-bold">⏰ Check-in due today</p>
-      <p className="mt-0.5">What did you get done? What's blocking you? Add your proof.</p>
-    </motion.div>
-    <motion.div variants={fadeUp} className="rounded-2xl bg-white p-3 ring-1 ring-slate-200">
-      <div className="flex items-center gap-2">
-        <Avatar name="Tunde" tone="bg-violet-500" />
-        <span className="text-[12px] font-semibold text-ink">Tunde checked in</span>
-        <span className="ml-auto rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">Submitted</span>
-      </div>
-      <p className="mt-2 text-[12px] leading-snug text-slate-700">
-        Cleaned the dataset and trained a first model. Blocked on hosting. Any tips?
-      </p>
-      <div className="mt-2 flex items-center gap-2 rounded-xl bg-slate-50 px-2.5 py-2 text-[11px] text-slate-600 ring-1 ring-slate-200">
-        <Camera className="size-3.5 text-brand-blue" /> evidence · training-results.png
-      </div>
-      <div className="mt-3 flex items-center gap-2 text-[11px]">
-        <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 font-semibold text-emerald-700">
-          <ThumbsUp className="size-3.5" /> 4
-        </span>
-        <span className="flex items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-slate-500">
-          <ThumbsDown className="size-3.5" /> 0
-        </span>
-        <span className="ml-auto text-slate-500">Confirmed by Ada, Kemi +2</span>
-      </div>
-    </motion.div>
-  </ChatFrame>
+  <div className="relative mx-auto w-full max-w-md">
+    <ChatFrame title="Build an AI chatbot" meta="Paddie Pod · check-in day" icon={ShieldCheck}>
+      <motion.div variants={fadeUp} className="rounded-2xl bg-amber-50 p-3 text-[12px] text-amber-900 ring-1 ring-amber-200">
+        <p className="font-bold">⏰ Check-in due today</p>
+        <p className="mt-0.5">What did you get done? What's blocking you? Add your proof.</p>
+      </motion.div>
+      <motion.div variants={fadeUp} className="rounded-2xl bg-white p-3 ring-1 ring-slate-200">
+        <div className="flex items-center gap-2">
+          <Avatar name="Tunde" tone="bg-violet-500" />
+          <span className="text-[12px] font-semibold text-ink">Tunde checked in</span>
+          <span className="ml-auto rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">Submitted</span>
+        </div>
+        <p className="mt-2 text-[12px] leading-snug text-slate-700">
+          Cleaned the dataset and trained a first model. Blocked on hosting. Any tips?
+        </p>
+        <div className="mt-2 flex items-center gap-2 rounded-xl bg-slate-50 px-2.5 py-2 text-[11px] text-slate-600 ring-1 ring-slate-200">
+          <Camera className="size-3.5 text-brand-blue" /> evidence · training-results.png
+        </div>
+        <div className="mt-3 flex items-center gap-2 text-[11px]">
+          <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 font-semibold text-emerald-700">
+            <ThumbsUp className="size-3.5" /> 4
+          </span>
+          <span className="flex items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-slate-500">
+            <ThumbsDown className="size-3.5" /> 0
+          </span>
+          <span className="ml-auto text-slate-500">Confirmed by Ada, Kemi +2</span>
+        </div>
+      </motion.div>
+    </ChatFrame>
+    {/* Earned when the pod closes */}
+    <HoloBadge className="mx-auto mt-6 w-fit sm:absolute sm:-bottom-12 sm:-left-10 sm:mt-0" />
+  </div>
 );
 
 /* ------------------------------------------------------------------ */
