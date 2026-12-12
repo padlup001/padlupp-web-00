@@ -60,7 +60,7 @@ describe("marketing app entry points", () => {
 
     expectAuthLinks(container);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Chat. Commit. Check in."
+      "Big goals? You're not alone"
     );
     for (const id of ["group-chats", "paddie-pods", "check-ins"]) {
       expect(container.querySelector(`#${id}`)).not.toBeNull();
