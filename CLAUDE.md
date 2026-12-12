@@ -29,9 +29,11 @@ Vitest + Testing Library. Path alias `@` → `src`. (GSAP is still in
   breakpoints, no separate mobile copy) wrapped in
   `<MotionConfig reducedMotion="user">`.
 - `src/sections/` — one file per section, in page order: `Hero` (`#hero`),
-  `GoalMarquee`, `WhyPadlupp` (`#why-padlupp`), `HowItWorks`
-  (`#how-it-works`), `Tools` (`#tools`), `Community` (`#community`),
-  `Testimonials` (`#testimonials`), `FinalCta` (`#join`).
+  `GoalMarquee` (group chat topics), `CoreLoop` (the main features: Group
+  Chats `#group-chats`, Paddie Pods `#paddie-pods`, Check-ins `#check-ins`),
+  `HowItWorks` (`#how-it-works`), `WhyPadlupp` (`#why-padlupp`), `Tools`
+  (`#tools`, the older features), `Community` (`#community`), `Testimonials`
+  (`#testimonials`), `FinalCta` (`#join`).
 - `src/components/` — `Header` (section nav, mobile menu, scroll progress),
   `Footer` (`#contact`, social links), `BackToTop`, `CtaLink` (primary and
   secondary call-to-action links), `motion.tsx` (shared easing, `Reveal`,

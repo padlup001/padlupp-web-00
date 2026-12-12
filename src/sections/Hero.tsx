@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, CheckCircle2, Sparkles, Target, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, MessageCircle, Sparkles, ThumbsUp, Users, type LucideIcon } from "lucide-react";
 import { APP_SIGN_IN_URL, APP_SIGN_UP_URL } from "../appLinks";
 import { CtaLink } from "../components/CtaLink";
 import { CONTAINER, EASE, ScribbleUnderline } from "../components/motion";
@@ -105,21 +105,19 @@ export const Hero: FC = () => {
               <span className="absolute inline-flex size-full rounded-full bg-brand-blue opacity-60 motion-safe:animate-ping-slow" />
               <span className="relative inline-flex size-2 rounded-full bg-brand-blue" />
             </span>
-            Smart goal-matching for people with big plans
+            New: Group Chats, Paddie Pods and Check-ins
           </motion.p>
 
           <h1 className="text-[2.6rem] leading-[1.05] font-extrabold tracking-tight text-ink sm:text-6xl lg:text-7xl">
-            <Word index={0}>Big</Word>{" "}
+            <Word index={0}>Chat.</Word>{" "}
             <Word index={1}>
               <span className="relative inline-block">
-                goals
+                Commit.
                 <ScribbleUnderline delay={0.9} className="-bottom-[0.12em] h-[0.28em]" />
               </span>
-              ?
             </Word>{" "}
-            <Word index={2}>You're</Word> <Word index={3}>not</Word>{" "}
-            <Word index={4}>
-              <span className="text-gradient motion-safe:animate-gradient-pan">alone</span>
+            <Word index={2}>
+              <span className="text-gradient motion-safe:animate-gradient-pan">Check in.</span>
             </Word>
           </h1>
 
@@ -129,8 +127,8 @@ export const Hero: FC = () => {
             transition={{ duration: 0.8, ease: EASE, delay: 0.6 }}
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:mx-0 lg:text-xl"
           >
-            Find the perfect accountability buddy, track progress, and stay motivated with
-            Padlupp's smart goal-matching
+            Join Padlupp group chats, turn ideas into tasks with a Paddie Pod of up to 8 people,
+            and stay accountable with check-ins your pod confirms.
           </motion.p>
 
           <motion.div
@@ -178,25 +176,25 @@ export const Hero: FC = () => {
           </motion.div>
 
           <Chip
-            icon={Target}
-            label="Goal set"
-            title="Run a half marathon"
+            icon={MessageCircle}
+            label="AI Learning · group chat"
+            title="Who's in for a 2-week build?"
             className="top-[6%] -left-1 sm:-left-6"
             delay={1.1}
             floatDelay="0s"
           />
           <Chip
-            icon={CheckCircle2}
-            label="Just now"
-            title="Jade completed her goal"
+            icon={Users}
+            label="Paddie Pod created"
+            title="5 of 8 members joined"
             className="top-[44%] -right-1 sm:-right-8"
             delay={1.3}
             floatDelay="-2s"
           />
           <Chip
-            icon={Users}
-            label="New buddy matched"
-            title="Learning Python"
+            icon={ThumbsUp}
+            label="Check-in confirmed"
+            title="4 paddies backed Tunde"
             className="bottom-[8%] left-0 sm:-left-4"
             delay={1.5}
             floatDelay="-4s"

@@ -9,16 +9,16 @@ import { cn } from "../utils/cn";
 
 const STEPS = [
   {
-    title: "Set your goal",
-    body: "Tell Padlupp what you're working towards. AI helps you shape it into clear, trackable steps.",
+    title: "Join a group chat",
+    body: "Pick a topic you care about and meet people working towards the same things.",
   },
   {
-    title: "Get matched",
-    body: "Smart goal-matching pairs you with accountability buddies on the same journey as you.",
+    title: "Create or join a task",
+    body: "Turn an idea from the chat into a task. Everyone who joins gets a Paddie Pod together.",
   },
   {
-    title: "Grow together",
-    body: "Chat, call, share docs and check in on each other's progress until the goal is done.",
+    title: "Check in until it's done",
+    body: "Share progress and proof on schedule, back your pod, and earn badges at the finish.",
   },
 ];
 
@@ -34,8 +34,8 @@ export const HowItWorks: FC = () => {
       <div className={cn(CONTAINER, "relative")}>
         <SectionHeading
           eyebrow="How it works"
-          title="From big goal to done, together"
-          sub="Three steps between you and the people who'll keep you on track."
+          title="From group chat to goal done"
+          sub="Three steps from \u201cwho\u2019s in?\u201d to \u201cwe did it\u201d."
         />
 
         <motion.ol

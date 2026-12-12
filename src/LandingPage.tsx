@@ -5,6 +5,7 @@ import { Footer } from "./components/Footer";
 import { BackToTop } from "./components/BackToTop";
 import { Hero } from "./sections/Hero";
 import { GoalMarquee } from "./sections/GoalMarquee";
+import { CoreLoop } from "./sections/CoreLoop";
 import { WhyPadlupp } from "./sections/WhyPadlupp";
 import { HowItWorks } from "./sections/HowItWorks";
 import { Tools } from "./sections/Tools";
@@ -31,8 +32,9 @@ export const LandingPage: FC = () => (
       <main>
         <Hero />
         <GoalMarquee />
-        <WhyPadlupp />
+        <CoreLoop />
         <HowItWorks />
+        <WhyPadlupp />
         <Tools />
         <Community />
         <Testimonials />

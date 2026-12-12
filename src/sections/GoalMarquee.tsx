@@ -4,21 +4,21 @@ import { Reveal } from "../components/motion";
 import { cn } from "../utils/cn";
 
 const ROW_ONE = [
-  "Learning Python",
-  "Half marathon training",
-  "TSA Academic Test",
-  "Research project",
-  "Launching a side hustle",
-  "Daily reading habit",
+  "AI Learning",
+  "Job Hunting",
+  "Fitness",
+  "Exam Prep",
+  "Side Hustles",
+  "Reading Club",
 ];
 
 const ROW_TWO = [
-  "Learning French",
-  "Building a portfolio",
-  "Exam prep",
-  "Fitness journey",
-  "Writing a novel",
-  "Saving for a goal",
+  "Learning Languages",
+  "Portfolio Builders",
+  "Research & Study",
+  "Creative Writing",
+  "Money Goals",
+  "Tech Careers",
 ];
 
 /** An endlessly scrolling row. The list is rendered twice so the loop is seamless. */
@@ -49,10 +49,10 @@ const Row: FC<{ items: string[]; reverse?: boolean }> = ({ items, reverse }) => 
 );
 
 export const GoalMarquee: FC = () => (
-  <section aria-label="Goals people work on" className="relative py-10 sm:py-14">
+  <section aria-label="Group chat topics" className="relative py-10 sm:py-14">
     <Reveal y={16}>
       <p className="mb-6 px-4 text-center text-sm font-semibold tracking-[0.14em] text-slate-500 uppercase">
-        Whatever you're chasing, chase it together
+        Find a group chat for whatever you're chasing
       </p>
       <div className="space-y-3">
         <Row items={ROW_ONE} />

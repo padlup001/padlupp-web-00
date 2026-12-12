@@ -51,10 +51,10 @@ export const FinalCta: FC = () => {
           className="relative mx-auto max-w-xl"
         >
           <motion.h2 variants={fadeUp} className="text-[2rem] leading-tight font-extrabold tracking-tight text-ink sm:text-5xl">
-            Join the <span className="text-gradient motion-safe:animate-gradient-pan">Movement</span>
+            Your next goal starts in a <span className="text-gradient motion-safe:animate-gradient-pan">group chat</span>
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-4 text-base text-muted sm:text-xl">
-            Ready to stay accountable and achieve more?
+            Join a chat, find your pod and check in until it's done.
           </motion.p>
           <motion.div variants={fadeUp} className="mt-9">
             <CtaLink href={APP_SIGN_UP_URL} size="lg">

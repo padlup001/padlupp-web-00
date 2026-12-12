@@ -15,10 +15,11 @@ import { EASE } from "./motion";
 import logoImage from "../assets/images/logo.png";
 
 export const SECTION_LINKS = [
-  { label: "Why Padlupp", href: "#why-padlupp" },
+  { label: "Group Chats", href: "#group-chats" },
+  { label: "Paddie Pods", href: "#paddie-pods" },
+  { label: "Check-ins", href: "#check-ins" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Tools", href: "#tools" },
-  { label: "Community", href: "#community" },
   { label: "Stories", href: "#testimonials" },
 ];
 
