@@ -15,6 +15,7 @@
   --animate-blob-b: blob-b 26s ease-in-out infinite;
   --animate-marquee: marquee 45s linear infinite;
   --animate-marquee-reverse: marquee 45s linear infinite reverse;
+  --animate-marquee-slow: marquee 70s linear infinite;
   --animate-spin-slow: spin 24s linear infinite;
   --animate-gradient-pan: gradient-pan 6s linear infinite;
   --animate-progress: progress 6s linear forwards;
