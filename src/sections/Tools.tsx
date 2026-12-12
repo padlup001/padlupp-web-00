@@ -8,14 +8,18 @@ import {
   MessageCircle,
   Sparkles,
   Timer,
+  Trophy,
+  UserPlus,
   Video,
 } from "lucide-react";
 import { CONTAINER, SectionHeading, SpotlightCard, VIEWPORT, stagger } from "../components/motion";
 import { cn } from "../utils/cn";
 
 const TOOLS = [
-  { icon: ListChecks, name: "Tasks", body: "Break goals into steps" },
-  { icon: MessageCircle, name: "Chat", body: "Talk with your buddies" },
+  { icon: UserPlus, name: "Buddy matching", body: "Find a one-to-one accountability buddy" },
+  { icon: ListChecks, name: "Goals", body: "Break goals into steps" },
+  { icon: MessageCircle, name: "Direct messages", body: "Talk with your buddies" },
+  { icon: Trophy, name: "Badges & streaks", body: "Get recognised for showing up" },
   { icon: Sparkles, name: "AI", body: "Suggestions that keep you moving" },
   { icon: Timer, name: "Time tracking", body: "See where your hours go" },
   { icon: FileText, name: "Doc sharing", body: "Keep resources in one place" },
@@ -29,9 +33,8 @@ export const Tools: FC = () => (
     <div aria-hidden="true" className="absolute top-1/3 left-1/2 -z-10 h-[28rem] w-[min(60rem,100%)] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-blue/15 to-brand-purple/15 blur-3xl" />
     <div className={CONTAINER}>
       <SectionHeading
-        eyebrow="Tools"
-        title="All the tools that you need"
-        sub="Collaborating with like-minded buddies made easy"
+        title="All the tools you already love"
+        sub="Group chats and Paddie Pods come first now, and everything else is still here."
       />
 
       <motion.ul

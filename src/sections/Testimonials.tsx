@@ -1,8 +1,8 @@
 import type { FC, KeyboardEvent } from "react";
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play, Quote } from "lucide-react";
-import { CONTAINER, EASE, Reveal, SectionHeading } from "../components/motion";
+import { CONTAINER, Reveal, SectionHeading } from "../components/motion";
 import { cn } from "../utils/cn";
 
 const TESTIMONIALS = [
@@ -38,22 +38,87 @@ const initials = (name: string) =>
     .slice(0, 2)
     .toUpperCase();
 
-const slide: Variants = {
-  enter: (direction: number) => ({ opacity: 0, x: direction * 60, filter: "blur(6px)" }),
-  center: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: 0.55, ease: EASE } },
-  exit: (direction: number) => ({
-    opacity: 0,
-    x: direction * -60,
-    filter: "blur(6px)",
-    transition: { duration: 0.35, ease: EASE },
-  }),
+type Testimonial = (typeof TESTIMONIALS)[number];
+
+const SWIPE_DISTANCE = 110;
+const SWIPE_SPEED = 500;
+
+/**
+ * One card in the pile. The top card can be flicked left or right; it flies off,
+ * then tucks in at the back while the next card rises to the front.
+ */
+const StackCard: FC<{
+  testimonial: Testimonial;
+  depth: number;
+  position: number;
+  reduce: boolean;
+  onDragStart: () => void;
+  onSwipe: (dir: -1 | 0 | 1) => void;
+}> = ({ testimonial, depth, position, reduce, onDragStart, onSwipe }) => {
+  const x = useMotionValue(0);
+  const rotate = useTransform(x, [-320, 320], [-14, 14]);
+  const isTop = depth === 0;
+
+  return (
+    <motion.figure
+      aria-hidden={isTop ? undefined : true}
+      role={isTop ? "group" : undefined}
+      aria-roledescription={isTop ? "slide" : undefined}
+      aria-label={isTop ? `${position} of ${COUNT}` : undefined}
+      drag={isTop ? "x" : false}
+      onDragStart={onDragStart}
+      onDragEnd={(_, info) => {
+        const dir = info.offset.x > SWIPE_DISTANCE || info.velocity.x > SWIPE_SPEED
+          ? 1
+          : info.offset.x < -SWIPE_DISTANCE || info.velocity.x < -SWIPE_SPEED
+            ? -1
+            : 0;
+        if (dir === 0 || reduce) {
+          animate(x, 0, { type: "spring", stiffness: 400, damping: 30 });
+          onSwipe(dir);
+          return;
+        }
+        animate(x, dir * 700, { duration: 0.28, ease: "easeIn" }).then(() => {
+          onSwipe(dir);
+          x.set(0);
+        });
+      }}
+      style={{ x, rotate, zIndex: COUNT - depth, gridArea: "1 / 1" }}
+      animate={{
+        y: Math.min(depth, 2) * 16,
+        scale: 1 - Math.min(depth, 2) * 0.05,
+        opacity: depth > 2 ? 0 : 1,
+      }}
+      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 26 }}
+      className={cn(
+        "flex origin-bottom flex-col rounded-[2rem] bg-white p-7 ring-1 ring-slate-200 select-none sm:p-10",
+        isTop
+          ? "cursor-grab touch-pan-y shadow-[0_30px_60px_-24px_rgb(15_23_42/0.3)] active:cursor-grabbing"
+          : "pointer-events-none shadow-sm"
+      )}
+    >
+      <Quote className="size-9 text-brand-blue/30 sm:size-10" aria-hidden="true" />
+      <blockquote className="mt-4 flex-1 text-base leading-relaxed text-slate-700 sm:text-xl sm:leading-relaxed">
+        “{testimonial.text}”
+      </blockquote>
+      <figcaption className="mt-8 flex items-center gap-4">
+        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-blue to-brand-purple font-bold text-white">
+          {initials(testimonial.name)}
+        </span>
+        <span>
+          <span className="block font-bold text-ink sm:text-lg">{testimonial.name}</span>
+          <span className="block text-sm text-slate-500">{testimonial.role}</span>
+        </span>
+      </figcaption>
+    </motion.figure>
+  );
 };
 
 const controlButton =
   "grid size-11 place-items-center rounded-full bg-white text-slate-700 shadow-sm ring-1 ring-slate-200 transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-blue hover:shadow-md hover:ring-brand-blue/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
 
 export const Testimonials: FC = () => {
-  const [[index, direction], setSlide] = useState<[number, number]>([0, 0]);
+  const [index, setIndex] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -64,9 +129,9 @@ export const Testimonials: FC = () => {
   const autoplay = !reduce && !userPaused;
   const running = autoplay && inView && !interacting;
 
-  const goTo = (next: number, dir: number) => setSlide([(next + COUNT) % COUNT, dir]);
-  const next = () => goTo(index + 1, 1);
-  const prev = () => goTo(index - 1, -1);
+  const goTo = (target: number) => setIndex((target + COUNT) % COUNT);
+  const next = () => goTo(index + 1);
+  const prev = () => goTo(index - 1);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") {
@@ -78,12 +143,10 @@ export const Testimonials: FC = () => {
     }
   };
 
-  const current = TESTIMONIALS[index];
-
   return (
     <section ref={sectionRef} id="testimonials" className="relative overflow-hidden py-20 sm:py-28">
       <div className={CONTAINER}>
-        <SectionHeading eyebrow="Stories" title="What everyone says" />
+        <SectionHeading title="What everyone says" />
 
         <Reveal className="mx-auto mt-12 max-w-3xl sm:mt-16" delay={0.1}>
           <div
@@ -99,51 +162,23 @@ export const Testimonials: FC = () => {
             className="rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
           >
             <div className="relative">
-              {/* Stacked cards behind the active one for depth */}
-              <div aria-hidden="true" className="absolute inset-x-6 -bottom-3 h-full rounded-[2rem] bg-white/70 ring-1 ring-slate-200/70" />
-              <div aria-hidden="true" className="absolute inset-x-12 -bottom-6 h-full rounded-[2rem] bg-white/50 ring-1 ring-slate-200/50" />
-
-              <div
-                aria-live={running ? "off" : "polite"}
-                className="relative grid min-h-[24rem] overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_60px_-24px_rgb(15_23_42/0.25)] ring-1 ring-slate-200 sm:min-h-[19rem]"
-              >
-                <AnimatePresence mode="wait" custom={direction} initial={false}>
-                  <motion.figure
-                    key={index}
-                    custom={direction}
-                    variants={slide}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    drag="x"
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.2}
+              <div aria-live={running ? "off" : "polite"} className="relative grid">
+                {TESTIMONIALS.map((t, i) => (
+                  <StackCard
+                    key={t.name}
+                    testimonial={t}
+                    depth={(i - index + COUNT) % COUNT}
+                    position={i + 1}
+                    reduce={!!reduce}
                     onDragStart={() => setInteracting(true)}
-                    onDragEnd={(_, info) => {
+                    onSwipe={(dir) => {
                       setInteracting(false);
-                      if (info.offset.x < -60 || info.velocity.x < -400) next();
-                      else if (info.offset.x > 60 || info.velocity.x > 400) prev();
+                      if (dir === 0) return;
+                      // Either swipe sends the top card to the back of the pile.
+                      next();
                     }}
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={`${index + 1} of ${COUNT}`}
-                    className="flex cursor-grab touch-pan-y flex-col p-7 select-none active:cursor-grabbing sm:p-10"
-                  >
-                    <Quote className="size-9 text-brand-blue/30 sm:size-10" aria-hidden="true" />
-                    <blockquote className="mt-4 flex-1 text-base leading-relaxed text-slate-700 sm:text-xl sm:leading-relaxed">
-                      “{current.text}”
-                    </blockquote>
-                    <figcaption className="mt-8 flex items-center gap-4">
-                      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-blue to-brand-purple font-bold text-white">
-                        {initials(current.name)}
-                      </span>
-                      <span>
-                        <span className="block font-bold text-ink sm:text-lg">{current.name}</span>
-                        <span className="block text-sm text-slate-500">{current.role}</span>
-                      </span>
-                    </figcaption>
-                  </motion.figure>
-                </AnimatePresence>
+                  />
+                ))}
               </div>
             </div>
 
@@ -161,7 +196,7 @@ export const Testimonials: FC = () => {
                       type="button"
                       aria-label={`Show testimonial ${i + 1}: ${t.name}`}
                       aria-current={active ? "true" : undefined}
-                      onClick={() => goTo(i, i > index ? 1 : -1)}
+                      onClick={() => goTo(i)}
                       className={cn(
                         "relative h-2.5 overflow-hidden rounded-full bg-slate-200 transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue",
                         active ? "w-10" : "w-2.5 hover:bg-slate-300"

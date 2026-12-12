@@ -9,8 +9,8 @@ import { cn } from "../utils/cn";
 import communityImage from "../assets/images/community_image.png";
 
 const POINTS = [
-  "Seamless chat, calls and video",
-  "Track progress together",
+  "Group chats hosted by the Padlupp team",
+  "Paddie Pods for the people who commit",
   "Connect globally with like-minded people",
 ];
 
@@ -47,13 +47,12 @@ export const Community: FC = () => {
         <div className="text-center lg:text-left">
           <SectionHeading
             align="left"
-            eyebrow="Community"
             title={
               <>
                 Your Goals. Your People. One Powerful Community<span className="text-brand-blue">.</span>
               </>
             }
-            sub="Find the perfect accountability partner, track progress together, and stay motivated with seamless chat, calls, and video. Connect globally with like-minded individuals who push you toward success."
+            sub="Jump into a group chat, find people who want the same thing, and turn it into a Paddie Pod. Connect with like-minded people around the world who push you towards success."
           />
 
           <motion.ul

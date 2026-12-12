@@ -15,10 +15,12 @@
   --animate-blob-b: blob-b 26s ease-in-out infinite;
   --animate-marquee: marquee 45s linear infinite;
   --animate-marquee-reverse: marquee 45s linear infinite reverse;
+  --animate-marquee-slow: marquee 70s linear infinite;
   --animate-spin-slow: spin 24s linear infinite;
   --animate-gradient-pan: gradient-pan 6s linear infinite;
   --animate-progress: progress 6s linear forwards;
   --animate-ping-slow: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-holo: holo 7s ease-in-out infinite alternate;
 
   @keyframes float {
     0%,
@@ -65,6 +67,15 @@
   @keyframes gradient-pan {
     to {
       background-position: 200% center;
+    }
+  }
+
+  @keyframes holo {
+    from {
+      background-position: 0% 30%;
+    }
+    to {
+      background-position: 100% 70%;
     }
   }
 

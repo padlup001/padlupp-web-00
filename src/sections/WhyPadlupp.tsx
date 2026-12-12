@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { BrainCircuit, HeartHandshake, Users } from "lucide-react";
+import { HeartHandshake, MessagesSquare, ShieldCheck } from "lucide-react";
 import {
   CONTAINER,
   EASE,
@@ -16,19 +16,19 @@ import featuresImage from "../assets/images/right_blob.png";
 
 const REASONS = [
   {
+    icon: MessagesSquare,
+    title: "Conversations that turn into action",
+    body: "Most group chats go quiet. In Padlupp, a good idea becomes a task and a Paddie Pod in a few taps.",
+  },
+  {
     icon: HeartHandshake,
-    title: "Get real accountability partners",
-    body: "Match with people chasing similar goals, so someone notices when you show up, and when you don't.",
+    title: "Small crews, real commitment",
+    body: "Pods are capped at 8 people with clear deadlines, so everyone knows who's in and what's due.",
   },
   {
-    icon: BrainCircuit,
-    title: "AI-powered goal-setting",
-    body: "Turn a big ambition into clear, trackable steps with suggestions, reminders and insights from Padlupp AI.",
-  },
-  {
-    icon: Users,
-    title: "Vibes and community that keep you locked in",
-    body: "Join pods and communities where progress gets celebrated and momentum is contagious.",
+    icon: ShieldCheck,
+    title: "Honest accountability, not perfection",
+    body: "Check-ins reward showing up, sharing blockers and proving your work. Your pod has your back.",
   },
 ];
 
@@ -45,7 +45,6 @@ export const WhyPadlupp: FC = () => {
         <div>
           <SectionHeading
             align="left"
-            eyebrow="Why Padlupp"
             title={
               <>
                 Why{" "}
@@ -56,7 +55,7 @@ export const WhyPadlupp: FC = () => {
                 ?
               </>
             }
-            sub="Goals are easier when you're not doing them alone. Padlupp brings the people, the plan and the push together."
+            sub="Goals are easier when you're not doing them alone. Padlupp gives you the people, the plan and the push."
           />
 
           <motion.ul
