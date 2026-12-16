@@ -23,7 +23,7 @@ export const FinalCta: FC = () => {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={VIEWPORT}
         transition={{ duration: 0.9, ease: EASE }}
-        className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-b from-white via-blue-50 to-blue-100 px-6 py-24 text-center ring-1 ring-blue-100 sm:rounded-[2.5rem] sm:py-32"
+        className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-b from-white via-blue-50 to-blue-100 px-4 py-16 text-center ring-1 ring-blue-100 sm:rounded-[2.5rem] sm:px-6 sm:py-24"
       >
         <motion.img
           src={cardLeftImage}
@@ -41,14 +41,12 @@ export const FinalCta: FC = () => {
           style={reduce ? undefined : { y: rightY }}
           className="pointer-events-none absolute top-0 right-0 -z-10 h-full w-[45%] object-cover object-right opacity-40 sm:opacity-90"
         />
-        <div aria-hidden="true" className="absolute top-1/2 left-1/2 -z-10 size-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,white_35%,transparent_70%)]" />
-
         <motion.div
           variants={stagger(0.12, 0.2)}
           initial="hidden"
           whileInView="show"
           viewport={VIEWPORT}
-          className="relative mx-auto max-w-xl"
+          className="relative mx-auto max-w-xl rounded-3xl bg-white/85 px-6 py-10 shadow-[0_20px_50px_-20px_rgb(15_23_42/0.25)] ring-1 ring-white backdrop-blur-md sm:px-12 sm:py-14"
         >
           <motion.h2 variants={fadeUp} className="text-[2rem] leading-tight font-extrabold tracking-tight text-ink sm:text-5xl">
             Your next goal starts in a <span className="text-gradient motion-safe:animate-gradient-pan">group chat</span>
@@ -58,7 +56,7 @@ export const FinalCta: FC = () => {
           </motion.p>
           <motion.div variants={fadeUp} className="mt-9">
             <CtaLink href={appLink(APP_SIGN_UP_URL)} size="lg">
-              Sign Up
+              Sign up
               <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </CtaLink>
           </motion.div>

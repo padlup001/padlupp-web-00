@@ -102,7 +102,7 @@ const StackCard: FC<{
         “{testimonial.text}”
       </blockquote>
       <figcaption className="mt-8 flex items-center gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-blue to-brand-purple font-bold text-white">
+        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-blue-600 to-brand-purple font-bold text-white">
           {initials(testimonial.name)}
         </span>
         <span>
@@ -146,7 +146,7 @@ export const Testimonials: FC = () => {
   return (
     <section ref={sectionRef} id="testimonials" className="relative overflow-hidden py-20 sm:py-28">
       <div className={CONTAINER}>
-        <SectionHeading title="What everyone says" />
+        <SectionHeading title="Member stories" />
 
         <Reveal className="mx-auto mt-12 max-w-3xl sm:mt-16" delay={0.1}>
           <div
@@ -187,7 +187,7 @@ export const Testimonials: FC = () => {
                 <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center">
                 {TESTIMONIALS.map((t, i) => {
                   const active = i === index;
                   return (
@@ -198,10 +198,16 @@ export const Testimonials: FC = () => {
                       aria-current={active ? "true" : undefined}
                       onClick={() => goTo(i)}
                       className={cn(
-                        "relative h-2.5 overflow-hidden rounded-full bg-slate-200 transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue",
-                        active ? "w-10" : "w-2.5 hover:bg-slate-300"
+                        "group/dot grid h-11 place-items-center rounded-full transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue",
+                        active ? "w-14" : "w-11"
                       )}
                     >
+                      <span
+                        className={cn(
+                          "relative block h-2.5 overflow-hidden rounded-full bg-slate-200 transition-all duration-500",
+                          active ? "w-10" : "w-2.5 group-hover/dot:bg-slate-300"
+                        )}
+                      >
                       {active &&
                         (autoplay ? (
                           <span
@@ -213,6 +219,7 @@ export const Testimonials: FC = () => {
                         ) : (
                           <span className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-blue to-brand-purple" />
                         ))}
+                      </span>
                     </button>
                   );
                 })}
@@ -227,7 +234,7 @@ export const Testimonials: FC = () => {
                   type="button"
                   onClick={() => setUserPaused((p) => !p)}
                   aria-label={userPaused ? "Play testimonials" : "Pause testimonials"}
-                  className={cn(controlButton, "size-9")}
+                  className={controlButton}
                 >
                   {userPaused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
                 </button>

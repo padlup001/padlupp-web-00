@@ -15,16 +15,16 @@ export const CookieBanner: FC = () => {
     setOpen(false);
   };
   const button =
-    "min-h-10 flex-1 rounded-lg bg-brand-blue px-4 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:flex-none";
+    "min-h-10 flex-1 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:flex-none";
   return (
     <section
       aria-label="Cookies"
       className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-xl border border-slate-200 bg-white p-4 text-sm text-ink shadow-lg sm:left-auto sm:right-4 sm:mx-0 sm:max-w-sm"
     >
       <p>
-        Can we use analytics cookies? They help us see how people find Padlupp (Google Analytics).
+        Can we use Google Analytics cookies? They show us how people find Padlupp.
         Nothing is set unless you accept.{" "}
-        <a href="https://app.padlupp.com/privacy" className="text-brand-blue underline">
+        <a href="https://app.padlupp.com/privacy" className="text-blue-600 underline">
           Privacy policy
         </a>
       </p>

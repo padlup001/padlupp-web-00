@@ -24,7 +24,7 @@ const ROW_TWO = [
 /** Example activity: what a busy day in Padlupp looks like. Names are illustrative. */
 const ACTIVITY: { icon: LucideIcon; tone: string; who: string; what: string; where: string }[] = [
   { icon: UserPlus, tone: "bg-sky-500", who: "Kemi", what: "joined", where: "AI Upskilling" },
-  { icon: ThumbsUp, tone: "bg-emerald-500", who: "Tunde", what: "checked in, confirmed by 4 paddies", where: "" },
+  { icon: ThumbsUp, tone: "bg-emerald-500", who: "Tunde", what: "checked in, confirmed by 4 pod members", where: "" },
   { icon: Users, tone: "bg-brand-purple", who: "New Paddie Pod:", what: "", where: "Run 1K this weekend" },
   { icon: Trophy, tone: "bg-amber-500", who: "Ada's pod", what: "finished", where: "Build a study-buddy chatbot" },
   { icon: BarChart3, tone: "bg-brand-blue", who: "Ife", what: "voted in a poll in", where: "Exam Prep" },
@@ -93,7 +93,7 @@ export const GoalMarquee: FC = () => (
   <section aria-label="Group chat topics and recent activity" className="relative py-10 sm:py-14">
     <Reveal y={16}>
       <p className="mb-6 px-4 text-center text-sm font-semibold tracking-[0.14em] text-slate-500 uppercase">
-        Find a group chat for whatever you're chasing
+        Find a group chat for your goal
       </p>
       <div className="space-y-3">
         <Row

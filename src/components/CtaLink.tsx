@@ -16,7 +16,7 @@ const base =
 const variants = {
   primary: cn(
     "btn-shine text-white hover:text-white",
-    "bg-gradient-to-r from-brand-blue via-brand-purple to-brand-blue bg-[length:200%_100%] bg-[position:0%_0%] hover:bg-[position:100%_0%]",
+    "bg-gradient-to-r from-blue-600 via-brand-purple to-blue-600 bg-[length:200%_100%] bg-[position:0%_0%] hover:bg-[position:100%_0%]",
     "shadow-[0_10px_30px_-10px_rgb(121_56_190/0.6)] hover:shadow-[0_18px_40px_-12px_rgb(121_56_190/0.7)]",
     "transition-[background-position,box-shadow] duration-500"
   ),
@@ -25,7 +25,7 @@ const variants = {
 };
 
 const sizes = {
-  sm: "px-3 py-2 text-sm sm:px-4",
+  sm: "min-h-11 px-3 py-2 text-sm sm:px-4",
   md: "px-6 py-3 text-base",
   lg: "px-7 py-3.5 text-base sm:px-8 sm:py-4 sm:text-lg",
 };

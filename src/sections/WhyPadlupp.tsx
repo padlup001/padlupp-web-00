@@ -17,18 +17,18 @@ import featuresImage from "../assets/images/right_blob.png";
 const REASONS = [
   {
     icon: MessagesSquare,
-    title: "Conversations that turn into action",
+    title: "Chats that turn into tasks",
     body: "Most group chats go quiet. In Padlupp, a good idea becomes a task and a Paddie Pod in a few taps.",
   },
   {
     icon: HeartHandshake,
-    title: "Small crews, real commitment",
-    body: "Pods are capped at 8 people with clear deadlines, so everyone knows who's in and what's due.",
+    title: "Small pods with deadlines",
+    body: "A Paddie Pod has up to 8 members and a deadline, so everyone knows who's in and what's due.",
   },
   {
     icon: ShieldCheck,
-    title: "Honest accountability, not perfection",
-    body: "Check-ins reward showing up, sharing blockers and proving your work. Your pod has your back.",
+    title: "Credit for showing up",
+    body: "A check-in counts when you share your progress, your blockers and your proof. Your pod confirms it.",
   },
 ];
 
@@ -55,7 +55,7 @@ export const WhyPadlupp: FC = () => {
                 ?
               </>
             }
-            sub="Goals are easier when you're not doing them alone. Padlupp gives you the people, the plan and the push."
+            sub="Goals are easier with other people. Padlupp gives you a group chat to find them and a Paddie Pod to do the work together."
           />
 
           <motion.ul

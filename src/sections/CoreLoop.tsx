@@ -22,7 +22,7 @@ import {
   ThumbsUp,
   type LucideIcon,
 } from "lucide-react";
-import { CONTAINER, EASE, SectionHeading, VIEWPORT, fadeUp, stagger } from "../components/motion";
+import { CONTAINER, EASE, Eyebrow, SectionHeading, VIEWPORT, fadeUp, stagger } from "../components/motion";
 import { cn } from "../utils/cn";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { HoloBadge } from "../components/HoloBadge";
@@ -134,7 +134,7 @@ const POD_LAYERS: { label: string; body: ReactNode }[] = [
     label: "Pod chat",
     body: (
       <div className="space-y-2 p-3">
-        {["Welcome, everyone! Plan is pinned 📌", "Dataset picked ✅", "Who's free for a call Friday?"].map((text, i) => (
+        {["Welcome, everyone! The plan is pinned", "Dataset picked", "Who's free for a call Friday?"].map((text, i) => (
           <div key={text} className="flex items-end gap-1.5">
             <span className={cn("size-5 shrink-0 rounded-full", ["bg-sky-500", "bg-violet-500", "bg-emerald-500"][i])} />
             <span className="rounded-xl rounded-bl-sm bg-slate-100 px-2 py-1 text-[11px] text-slate-700">{text}</span>
@@ -185,7 +185,7 @@ const POD_LAYERS: { label: string; body: ReactNode }[] = [
   {
     label: "The task",
     body: (
-      <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-brand-blue to-brand-purple p-4 text-white">
+      <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-blue-600 to-brand-purple p-4 text-white">
         <div>
           <p className="text-[10px] font-semibold tracking-wide uppercase opacity-80">From AI Upskilling</p>
           <p className="mt-0.5 text-base font-bold">Build a study-buddy chatbot</p>
@@ -260,7 +260,7 @@ const CheckInMock: FC = () => (
   <div className="relative mx-auto w-full max-w-md">
     <ChatFrame title="Build an AI chatbot" meta="Paddie Pod · check-in day" icon={ShieldCheck}>
       <motion.div variants={fadeUp} className="rounded-2xl bg-amber-50 p-3 text-[12px] text-amber-900 ring-1 ring-amber-200">
-        <p className="font-bold">⏰ Check-in due today</p>
+        <p className="font-bold">Check-in due today</p>
         <p className="mt-0.5">What did you get done? What's blocking you? Add your proof.</p>
       </motion.div>
       <motion.div variants={fadeUp} className="rounded-2xl bg-white p-3 ring-1 ring-slate-200">
@@ -307,7 +307,7 @@ type Stage = {
 const STAGES: Stage[] = [
   {
     id: "group-chats",
-    step: "01 · Group Chats",
+    step: "01 · Group chats",
     title: "Start in a group chat",
     body: "Join open group chats run by the Padlupp team around topics like AI, job hunting, fitness and exams. Chat like you would on WhatsApp, but with people who are working on the same things as you.",
     points: [
@@ -321,7 +321,7 @@ const STAGES: Stage[] = [
     id: "paddie-pods",
     step: "02 · Paddie Pods",
     title: "Turn an idea into a Paddie Pod",
-    body: "When someone in the chat says “who's in?”, they can create a task right there. Padlupp creates a Paddie Pod for it automatically: a small chat for the people who actually commit.",
+    body: "When someone in the chat asks \"who's in?\", they can create a task in the chat. Padlupp then creates a Paddie Pod for the task. A Paddie Pod is a small chat for the members who commit.",
     points: [
       "Up to 8 members for each task",
       "Public to join, or private with approval",
@@ -332,11 +332,11 @@ const STAGES: Stage[] = [
   {
     id: "check-ins",
     step: "03 · Check-ins",
-    title: "Check in, show proof, back each other",
-    body: "Padlupp prompts the whole pod to check in on the schedule you set. Share what you did, what's blocking you, and evidence of your work. Your pod confirms it with a thumbs up.",
+    title: "Check in with proof",
+    body: "Padlupp prompts the whole pod to check in on the schedule you set. Share what you did, what is blocking you and proof of your work. Your pod confirms each check-in with a thumbs up.",
     points: [
       "Daily, every 3 days, weekly or a custom schedule",
-      "Honest updates over perfect ones",
+      "A check-in counts even when you fall behind",
       "Check-ins earn streaks and badges when the pod closes",
     ],
     mock: CheckInMock,
@@ -353,7 +353,7 @@ const StageNav: FC<{ progress: MotionValue<number> }> = ({ progress }) => {
     <div aria-hidden="true" className={cn(CONTAINER, "mb-8")}>
       <div className="flex justify-between text-sm font-bold">
         {STAGES.map((stage, i) => (
-          <span key={stage.id} className={cn("transition-colors duration-300", i === active ? "text-brand-blue" : "text-slate-400")}>
+          <span key={stage.id} className={cn("transition-colors duration-300", i === active ? "text-blue-600" : "text-slate-500")}>
             {stage.step}
           </span>
         ))}
@@ -393,20 +393,21 @@ export const CoreLoop: FC = () => {
   }, [horizontal]);
 
   return (
-    <section aria-label="Group chats, Paddie Pods and check-ins" className="relative pt-20 pb-20 sm:pt-28 sm:pb-28">
+    <section id="how-it-works" aria-label="Group chats, Paddie Pods and check-ins" className="relative pt-20 pb-20 sm:pt-28 sm:pb-28">
       <div className={CONTAINER}>
         <SectionHeading
+          eyebrow="How it works"
           title={
             <>
-              From conversation to <span className="text-gradient motion-safe:animate-gradient-pan">commitment</span>
+              How a chat becomes a <span className="text-gradient motion-safe:animate-gradient-pan">task</span>
             </>
           }
-          sub="Group chats are where ideas start. Paddie Pods are where small crews get them done, with check-ins along the way."
+          sub="Ideas start in group chats. The members who commit to a task get a Paddie Pod, and they check in until the task is done."
         />
       </div>
 
       <div ref={trackRef} className="relative mt-16 sm:mt-20" style={horizontal ? { height: `${N * 100}vh` } : undefined}>
-        <div className={cn(horizontal && "sticky top-0 flex h-screen flex-col justify-center overflow-clip pt-16")}>
+        <div className={cn(horizontal && "sticky top-0 flex h-screen flex-col justify-center overflow-clip pt-16 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]")}>
           {horizontal && <StageNav progress={scrollYProgress} />}
           <motion.div
             style={horizontal ? { x, width: `${N * 100}%` } : undefined}
@@ -422,7 +423,9 @@ export const CoreLoop: FC = () => {
                     transition={{ duration: 0.8, ease: EASE }}
                     className={cn("text-center lg:text-left", i % 2 === 1 && "lg:order-last")}
                   >
-                    <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">{step}</p>
+                    <p className="text-base font-bold text-brand-purple sm:text-lg">
+                      <Eyebrow>{step}</Eyebrow>
+                    </p>
                     <h3 className="mt-3 text-[1.75rem] leading-tight font-extrabold tracking-tight text-ink sm:text-4xl">
                       {title}
                     </h3>

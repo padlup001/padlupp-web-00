@@ -15,12 +15,11 @@ import { EASE } from "./motion";
 import logoImage from "../assets/images/logo.png";
 
 export const SECTION_LINKS = [
-  { label: "Group Chats", href: "#group-chats" },
+  { label: "Group chats", href: "#group-chats" },
   { label: "Paddie Pods", href: "#paddie-pods" },
   { label: "Check-ins", href: "#check-ins" },
-  { label: "How it works", href: "#how-it-works" },
   { label: "Tools", href: "#tools" },
-  { label: "Stories", href: "#testimonials" },
+  { label: "Member stories", href: "#testimonials" },
 ];
 
 export const Header: FC = () => {
@@ -45,7 +44,7 @@ export const Header: FC = () => {
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
-        <a href="/" className="flex shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
+        <a href="/" className="flex min-h-11 shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
           <img src={logoImage} alt="Padlupp Logo" width={180} height={60} className="h-7 w-auto sm:h-10" />
         </a>
 
@@ -57,7 +56,7 @@ export const Header: FC = () => {
                   href={link.href}
                   onMouseEnter={() => setHovered(link.href)}
                   onFocus={() => setHovered(link.href)}
-                  className="relative isolate block rounded-full px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand-blue"
+                  className="relative isolate flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand-blue"
                 >
                   {hovered === link.href && (
                     <motion.span
@@ -77,12 +76,12 @@ export const Header: FC = () => {
           <nav aria-label="Account" className="flex items-center gap-1 sm:gap-3">
             <a
               href={appLink(APP_SIGN_IN_URL)}
-              className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-slate-700 no-underline transition-colors hover:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:px-3 sm:text-base"
+              className="hidden min-h-11 items-center whitespace-nowrap rounded-lg px-2 py-2 text-sm sm:inline-flex font-semibold text-slate-700 no-underline transition-colors hover:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:px-3 sm:text-base"
             >
-              Sign In
+              Sign in
             </a>
             <CtaLink href={appLink(APP_SIGN_UP_URL)} size="sm" className="sm:text-base">
-              Sign Up
+              Sign up
             </CtaLink>
           </nav>
           <button
@@ -91,7 +90,7 @@ export const Header: FC = () => {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="grid size-9 place-items-center rounded-lg text-slate-700 transition-colors hover:bg-slate-900/5 focus-visible:outline-2 focus-visible:outline-brand-blue lg:hidden"
+            className="grid size-11 place-items-center rounded-lg text-slate-700 transition-colors hover:bg-slate-900/5 focus-visible:outline-2 focus-visible:outline-brand-blue lg:hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -139,6 +138,17 @@ export const Header: FC = () => {
                   </a>
                 </motion.li>
               ))}
+              <motion.li
+                variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0 } }}
+                className="mt-2 border-t border-slate-100 pt-3 sm:hidden"
+              >
+                <a
+                  href={appLink(APP_SIGN_IN_URL)}
+                  className="block rounded-xl px-3 py-3 text-base font-semibold text-slate-700 no-underline transition-colors hover:bg-slate-900/5 hover:text-ink"
+                >
+                  Sign in
+                </a>
+              </motion.li>
             </motion.ul>
           </motion.nav>
         )}
