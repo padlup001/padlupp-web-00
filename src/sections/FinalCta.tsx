@@ -56,7 +56,7 @@ export const FinalCta: FC = () => {
           </motion.p>
           <motion.div variants={fadeUp} className="mt-9">
             <CtaLink href={appLink(APP_SIGN_UP_URL)} size="lg">
-              Sign Up
+              Sign up
               <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </CtaLink>
           </motion.div>

@@ -32,7 +32,7 @@ export const Hero: FC = () => {
 
   return (
     <section ref={ref} id="hero" className="relative">
-      <div className={cn(CONTAINER, "grid items-center gap-12 pt-10 pb-16 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pt-20 lg:pb-28")}>
+      <div className={cn(CONTAINER, "grid items-center gap-12 pt-10 pb-24 sm:pt-16 sm:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pt-20 lg:pb-28")}>
         <motion.div
           style={reduce ? undefined : { y: textY, opacity: textOpacity }}
           className="text-center lg:text-left"
@@ -70,11 +70,11 @@ export const Hero: FC = () => {
             className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start"
           >
             <CtaLink href={appLink(APP_SIGN_UP_URL)} size="lg">
-              Sign Up
+              Sign up
               <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </CtaLink>
             <CtaLink href={appLink(APP_SIGN_IN_URL)} size="lg" variant="secondary">
-              Sign In
+              Sign in
             </CtaLink>
           </motion.div>
         </motion.div>

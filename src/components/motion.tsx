@@ -112,6 +112,13 @@ export function splitWords(node: ReactNode, key = "w"): ReactNode[] {
   return out;
 }
 
+/** A loose highlighter stroke behind a short label, in the same hand-drawn spirit as ScribbleUnderline. */
+export const Eyebrow: FC<{ children: ReactNode }> = ({ children }) => (
+  <span className="inline-block -rotate-1 bg-[linear-gradient(to_top,transparent_6%,rgb(78_146_244/0.22)_6%,rgb(78_146_244/0.22)_55%,transparent_55%)] px-1">
+    {children}
+  </span>
+);
+
 type SectionHeadingProps = {
   eyebrow?: string;
   title: ReactNode;
@@ -140,10 +147,7 @@ export const SectionHeading: FC<SectionHeadingProps> = ({
   >
     {eyebrow && (
       <motion.p variants={fadeUp} className="mb-3 text-base font-bold text-brand-purple sm:text-lg">
-        {/* A loose highlighter stroke behind the label, in the same hand-drawn spirit as ScribbleUnderline. */}
-        <span className="inline-block -rotate-1 bg-[linear-gradient(to_top,transparent_6%,rgb(78_146_244/0.22)_6%,rgb(78_146_244/0.22)_55%,transparent_55%)] px-1">
-          {eyebrow}
-        </span>
+        <Eyebrow>{eyebrow}</Eyebrow>
       </motion.p>
     )}
     <motion.h2

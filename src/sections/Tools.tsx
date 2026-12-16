@@ -42,7 +42,7 @@ export const Tools: FC = () => (
         initial="hidden"
         whileInView="show"
         viewport={VIEWPORT}
-        className="mt-12 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-5 lg:grid-cols-4"
+        className="mt-12 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-5 lg:grid-cols-5"
       >
         {TOOLS.map(({ icon: Icon, name, body }) => (
           <li key={name}>

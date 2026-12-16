@@ -22,7 +22,7 @@ import {
   ThumbsUp,
   type LucideIcon,
 } from "lucide-react";
-import { CONTAINER, EASE, SectionHeading, VIEWPORT, fadeUp, stagger } from "../components/motion";
+import { CONTAINER, EASE, Eyebrow, SectionHeading, VIEWPORT, fadeUp, stagger } from "../components/motion";
 import { cn } from "../utils/cn";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { HoloBadge } from "../components/HoloBadge";
@@ -307,7 +307,7 @@ type Stage = {
 const STAGES: Stage[] = [
   {
     id: "group-chats",
-    step: "01 · Group Chats",
+    step: "01 · Group chats",
     title: "Start in a group chat",
     body: "Join open group chats run by the Padlupp team around topics like AI, job hunting, fitness and exams. Chat like you would on WhatsApp, but with people who are working on the same things as you.",
     points: [
@@ -423,7 +423,9 @@ export const CoreLoop: FC = () => {
                     transition={{ duration: 0.8, ease: EASE }}
                     className={cn("text-center lg:text-left", i % 2 === 1 && "lg:order-last")}
                   >
-                    <p className="text-sm font-bold tracking-[0.14em] text-blue-600 uppercase">{step}</p>
+                    <p className="text-base font-bold text-brand-purple sm:text-lg">
+                      <Eyebrow>{step}</Eyebrow>
+                    </p>
                     <h3 className="mt-3 text-[1.75rem] leading-tight font-extrabold tracking-tight text-ink sm:text-4xl">
                       {title}
                     </h3>

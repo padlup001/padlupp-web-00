@@ -44,7 +44,7 @@ Vitest + Testing Library. Path alias `@` → `src`. (GSAP is still in
   `muted`) live in the `@theme` block in `src/index.css`. Decorative CSS loops
   use the `motion-safe:` variant; scroll-linked parallax is skipped when
   `useReducedMotion()` is true.
-- The tests expect exactly 4 "Sign Up" links and 2 "Sign In" links; update
+- The tests expect exactly 4 "Sign up" links and 2 "Sign in" links (in the DOM with the mobile menu closed); update
   `src/LandingPage.test.tsx` if you add or remove one.
 - `src/appLinks.ts` — links into the web app; covered by tests.
 - `src/assets/images/`, `public/` — images and logo.
