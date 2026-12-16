@@ -22,7 +22,7 @@ export const CookieBanner: FC = () => {
       className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-xl border border-slate-200 bg-white p-4 text-sm text-ink shadow-lg sm:left-auto sm:right-4 sm:mx-0 sm:max-w-sm"
     >
       <p>
-        Can we use analytics cookies? They help us see how people find Padlupp (Google Analytics).
+        Can we use Google Analytics cookies? They show us how people find Padlupp.
         Nothing is set unless you accept.{" "}
         <a href="https://app.padlupp.com/privacy" className="text-brand-blue underline">
           Privacy policy

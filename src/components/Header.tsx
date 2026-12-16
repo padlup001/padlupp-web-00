@@ -15,7 +15,7 @@ import { EASE } from "./motion";
 import logoImage from "../assets/images/logo.png";
 
 export const SECTION_LINKS = [
-  { label: "Group Chats", href: "#group-chats" },
+  { label: "Group chats", href: "#group-chats" },
   { label: "Paddie Pods", href: "#paddie-pods" },
   { label: "Check-ins", href: "#check-ins" },
   { label: "How it works", href: "#how-it-works" },

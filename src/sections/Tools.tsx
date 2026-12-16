@@ -19,13 +19,13 @@ const TOOLS = [
   { icon: UserPlus, name: "Buddy matching", body: "Find a one-to-one accountability buddy" },
   { icon: ListChecks, name: "Goals", body: "Break goals into steps" },
   { icon: MessageCircle, name: "Direct messages", body: "Talk with your buddies" },
-  { icon: Trophy, name: "Badges & streaks", body: "Get recognised for showing up" },
-  { icon: Sparkles, name: "AI", body: "Suggestions that keep you moving" },
+  { icon: Trophy, name: "Badges and streaks", body: "Earn them by checking in" },
+  { icon: Sparkles, name: "AI", body: "Suggestions for your next step" },
   { icon: Timer, name: "Time tracking", body: "See where your hours go" },
-  { icon: FileText, name: "Doc sharing", body: "Keep resources in one place" },
+  { icon: FileText, name: "Document sharing", body: "Keep resources in one place" },
   { icon: CalendarDays, name: "Calendar", body: "Plan sessions together" },
-  { icon: Video, name: "Group call", body: "Voice and video, built in" },
-  { icon: BellRing, name: "Reminder", body: "Never miss a check-in" },
+  { icon: Video, name: "Group calls", body: "Voice and video, built in" },
+  { icon: BellRing, name: "Reminders", body: "Get a reminder when a check-in is due" },
 ];
 
 export const Tools: FC = () => (
@@ -33,8 +33,8 @@ export const Tools: FC = () => (
     <div aria-hidden="true" className="absolute top-1/3 left-1/2 -z-10 h-[28rem] w-[min(60rem,100%)] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-blue/15 to-brand-purple/15 blur-3xl" />
     <div className={CONTAINER}>
       <SectionHeading
-        title="All the tools you already love"
-        sub="Group chats and Paddie Pods come first now, and everything else is still here."
+        title="Other tools in Padlupp"
+        sub="Group chats and Paddie Pods are the main features now. The older tools still work."
       />
 
       <motion.ul

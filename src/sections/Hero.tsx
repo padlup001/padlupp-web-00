@@ -59,8 +59,8 @@ export const Hero: FC = () => {
             transition={{ duration: 0.8, ease: EASE, delay: 0.6 }}
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:mx-0 lg:text-xl"
           >
-            Join Padlupp group chats, turn ideas into tasks with a Paddie Pod of up to 8 people,
-            and stay accountable with check-ins your pod confirms.
+            Join a Padlupp group chat. Turn an idea into a task with a Paddie Pod of up to 8
+            members. Check in on schedule, and your pod confirms your progress.
           </motion.p>
 
           <motion.div

@@ -65,8 +65,7 @@ export const Footer: FC = () => (
       </div>
 
       <div className="mt-10 border-t border-slate-100 pt-6 pb-14 text-center text-sm text-slate-500 sm:pb-0">
-        © {new Date().getFullYear()} · Powered by <span className="font-semibold">padlupp</span> · All
-        Rights Reserved.
+        © {new Date().getFullYear()} Padlupp. All rights reserved.
       </div>
     </Reveal>
   </footer>

@@ -134,7 +134,7 @@ const POD_LAYERS: { label: string; body: ReactNode }[] = [
     label: "Pod chat",
     body: (
       <div className="space-y-2 p-3">
-        {["Welcome, everyone! Plan is pinned 📌", "Dataset picked ✅", "Who's free for a call Friday?"].map((text, i) => (
+        {["Welcome, everyone! The plan is pinned", "Dataset picked", "Who's free for a call Friday?"].map((text, i) => (
           <div key={text} className="flex items-end gap-1.5">
             <span className={cn("size-5 shrink-0 rounded-full", ["bg-sky-500", "bg-violet-500", "bg-emerald-500"][i])} />
             <span className="rounded-xl rounded-bl-sm bg-slate-100 px-2 py-1 text-[11px] text-slate-700">{text}</span>
@@ -260,7 +260,7 @@ const CheckInMock: FC = () => (
   <div className="relative mx-auto w-full max-w-md">
     <ChatFrame title="Build an AI chatbot" meta="Paddie Pod · check-in day" icon={ShieldCheck}>
       <motion.div variants={fadeUp} className="rounded-2xl bg-amber-50 p-3 text-[12px] text-amber-900 ring-1 ring-amber-200">
-        <p className="font-bold">⏰ Check-in due today</p>
+        <p className="font-bold">Check-in due today</p>
         <p className="mt-0.5">What did you get done? What's blocking you? Add your proof.</p>
       </motion.div>
       <motion.div variants={fadeUp} className="rounded-2xl bg-white p-3 ring-1 ring-slate-200">
@@ -321,7 +321,7 @@ const STAGES: Stage[] = [
     id: "paddie-pods",
     step: "02 · Paddie Pods",
     title: "Turn an idea into a Paddie Pod",
-    body: "When someone in the chat says “who's in?”, they can create a task right there. Padlupp creates a Paddie Pod for it automatically: a small chat for the people who actually commit.",
+    body: "When someone in the chat asks \"who's in?\", they can create a task in the chat. Padlupp then creates a Paddie Pod for the task. A Paddie Pod is a small chat for the members who commit.",
     points: [
       "Up to 8 members for each task",
       "Public to join, or private with approval",
@@ -332,11 +332,11 @@ const STAGES: Stage[] = [
   {
     id: "check-ins",
     step: "03 · Check-ins",
-    title: "Check in, show proof, back each other",
-    body: "Padlupp prompts the whole pod to check in on the schedule you set. Share what you did, what's blocking you, and evidence of your work. Your pod confirms it with a thumbs up.",
+    title: "Check in with proof",
+    body: "Padlupp prompts the whole pod to check in on the schedule you set. Share what you did, what is blocking you and proof of your work. Your pod confirms each check-in with a thumbs up.",
     points: [
       "Daily, every 3 days, weekly or a custom schedule",
-      "Honest updates over perfect ones",
+      "A check-in counts even when you fall behind",
       "Check-ins earn streaks and badges when the pod closes",
     ],
     mock: CheckInMock,
@@ -398,10 +398,10 @@ export const CoreLoop: FC = () => {
         <SectionHeading
           title={
             <>
-              From conversation to <span className="text-gradient motion-safe:animate-gradient-pan">commitment</span>
+              How a chat becomes a <span className="text-gradient motion-safe:animate-gradient-pan">task</span>
             </>
           }
-          sub="Group chats are where ideas start. Paddie Pods are where small crews get them done, with check-ins along the way."
+          sub="Ideas start in group chats. The members who commit to a task get a Paddie Pod, and they check in until the task is done."
         />
       </div>
 

@@ -14,11 +14,11 @@ const STEPS = [
   },
   {
     title: "Create or join a task",
-    body: "Turn an idea from the chat into a task. Everyone who joins gets a Paddie Pod together.",
+    body: "Turn an idea from the chat into a task. Everyone who joins the task shares a Paddie Pod.",
   },
   {
     title: "Check in until it's done",
-    body: "Share progress and proof on schedule, back your pod, and earn badges at the finish.",
+    body: "Check in on schedule with progress and proof. Confirm the check-ins of the other members, and earn badges when the task ends.",
   },
 ];
 
@@ -34,8 +34,8 @@ export const HowItWorks: FC = () => {
       <div className={cn(CONTAINER, "relative")}>
         <SectionHeading
           eyebrow="How it works"
-          title="From group chat to goal done"
-          sub="Three steps from “who’s in?” to “we did it”."
+          title="From group chat to finished goal"
+          sub={'Three steps from "who\'s in?" to "we did it".'}
         />
 
         <motion.ol
