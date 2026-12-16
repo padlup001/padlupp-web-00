@@ -30,8 +30,9 @@ Vitest + Testing Library. Path alias `@` → `src`. (GSAP is still in
   `<MotionConfig reducedMotion="user">`.
 - `src/sections/` — one file per section, in page order: `Hero` (`#hero`),
   `GoalMarquee` (group chat topics), `CoreLoop` (the main features: Group
-  Chats `#group-chats`, Paddie Pods `#paddie-pods`, Check-ins `#check-ins`),
-  `HowItWorks` (`#how-it-works`), `WhyPadlupp` (`#why-padlupp`), `Tools`
+  Chats `#group-chats`, Paddie Pods `#paddie-pods`, Check-ins `#check-ins`;
+  the section is `#how-it-works`),
+  `WhyPadlupp` (`#why-padlupp`), `Tools`
   (`#tools`, the older features), `Community` (`#community`), `Testimonials`
   (`#testimonials`), `FinalCta` (`#join`).
 - `src/components/` — `Header` (section nav, mobile menu, scroll progress),
@@ -43,7 +44,7 @@ Vitest + Testing Library. Path alias `@` → `src`. (GSAP is still in
   `muted`) live in the `@theme` block in `src/index.css`. Decorative CSS loops
   use the `motion-safe:` variant; scroll-linked parallax is skipped when
   `useReducedMotion()` is true.
-- The tests expect exactly 5 "Sign Up" links and 2 "Sign In" links; update
+- The tests expect exactly 4 "Sign Up" links and 2 "Sign In" links; update
   `src/LandingPage.test.tsx` if you add or remove one.
 - `src/appLinks.ts` — links into the web app; covered by tests.
 - `src/assets/images/`, `public/` — images and logo.

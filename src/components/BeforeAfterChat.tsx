@@ -67,7 +67,7 @@ const AfterChat: FC = () => (
         <span className="rounded-full bg-white px-2 py-0.5 ring-1 ring-slate-200">🙋 9</span>
         <span className="rounded-full bg-white px-2 py-0.5 ring-1 ring-slate-200">🔥 14</span>
       </div>
-      <div className="ml-9 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-purple p-3 text-white shadow-lg">
+      <div className="ml-9 rounded-2xl bg-gradient-to-br from-blue-600 to-brand-purple p-3 text-white shadow-lg">
         <p className="text-[10px] font-semibold tracking-wide uppercase opacity-80">New task · Paddie Pod created</p>
         <p className="mt-0.5 text-sm font-bold">Run 1K this weekend</p>
         <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
@@ -85,7 +85,7 @@ const AfterChat: FC = () => (
           <b>Dayo</b> checked in · confirmed by 4
         </span>
       </div>
-      <p className="mt-auto inline-flex items-center gap-1.5 self-end rounded-full bg-gradient-to-r from-brand-blue to-brand-purple px-3 py-1.5 text-xs font-semibold text-white">
+      <p className="mt-auto inline-flex items-center gap-1.5 self-end rounded-full bg-gradient-to-r from-blue-600 to-brand-purple px-3 py-1.5 text-xs font-semibold text-white">
         <Rocket className="size-3.5" /> Goal in progress
       </p>
     </div>
@@ -136,7 +136,7 @@ export const BeforeAfterChat: FC = () => {
     <figure className="relative">
       <div aria-hidden="true" className="mb-3 flex justify-between px-1 text-[11px] font-bold tracking-wide uppercase">
         <span className="rounded-full bg-slate-700 px-2.5 py-1 text-white">Any group chat</span>
-        <span className="rounded-full bg-gradient-to-r from-brand-blue to-brand-purple px-2.5 py-1 text-white">On Padlupp</span>
+        <span className="rounded-full bg-gradient-to-r from-blue-600 to-brand-purple px-2.5 py-1 text-white">On Padlupp</span>
       </div>
       <div
         ref={ref}

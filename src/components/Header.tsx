@@ -18,7 +18,6 @@ export const SECTION_LINKS = [
   { label: "Group chats", href: "#group-chats" },
   { label: "Paddie Pods", href: "#paddie-pods" },
   { label: "Check-ins", href: "#check-ins" },
-  { label: "How it works", href: "#how-it-works" },
   { label: "Tools", href: "#tools" },
   { label: "Stories", href: "#testimonials" },
 ];
@@ -45,7 +44,7 @@ export const Header: FC = () => {
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
-        <a href="/" className="flex shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
+        <a href="/" className="flex min-h-11 shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
           <img src={logoImage} alt="Padlupp Logo" width={180} height={60} className="h-7 w-auto sm:h-10" />
         </a>
 
@@ -57,7 +56,7 @@ export const Header: FC = () => {
                   href={link.href}
                   onMouseEnter={() => setHovered(link.href)}
                   onFocus={() => setHovered(link.href)}
-                  className="relative isolate block rounded-full px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand-blue"
+                  className="relative isolate flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand-blue"
                 >
                   {hovered === link.href && (
                     <motion.span
@@ -77,7 +76,7 @@ export const Header: FC = () => {
           <nav aria-label="Account" className="flex items-center gap-1 sm:gap-3">
             <a
               href={appLink(APP_SIGN_IN_URL)}
-              className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-slate-700 no-underline transition-colors hover:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:px-3 sm:text-base"
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-slate-700 no-underline transition-colors hover:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:px-3 sm:text-base"
             >
               Sign In
             </a>
@@ -91,7 +90,7 @@ export const Header: FC = () => {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="grid size-9 place-items-center rounded-lg text-slate-700 transition-colors hover:bg-slate-900/5 focus-visible:outline-2 focus-visible:outline-brand-blue lg:hidden"
+            className="grid size-11 place-items-center rounded-lg text-slate-700 transition-colors hover:bg-slate-900/5 focus-visible:outline-2 focus-visible:outline-brand-blue lg:hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span

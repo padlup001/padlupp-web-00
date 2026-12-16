@@ -26,10 +26,10 @@ export const Footer: FC = () => (
     <Reveal className={cn(CONTAINER, "py-12")} y={16}>
       <div className="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col items-center gap-4 md:flex-row md:gap-8">
-          <a href="/" className="flex items-center">
+          <a href="/" className="flex min-h-11 items-center">
             <img src={logoImage} alt="Padlupp Logo" width={180} height={60} className="h-10 w-auto sm:h-12" loading="lazy" />
           </a>
-          <div className="flex gap-5 text-sm">
+          <div className="flex gap-5 text-sm [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
             <a href="/privacy" className={textLink}>
               Privacy Policy
             </a>
@@ -42,7 +42,7 @@ export const Footer: FC = () => (
         <div className="flex flex-col items-center gap-4 md:items-end">
           <p className="text-center text-sm text-slate-600 md:text-right">
             Contact us:{" "}
-            <a href="mailto:hello@padlupp.com" className="font-medium text-brand-blue no-underline hover:underline">
+            <a href="mailto:hello@padlupp.com" className="inline-flex min-h-11 items-center font-medium text-blue-600 no-underline hover:underline">
               hello@padlupp.com
             </a>
           </p>
@@ -55,7 +55,7 @@ export const Footer: FC = () => (
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="grid size-9 place-items-center rounded-full bg-blue-50 text-brand-blue ring-1 ring-blue-100 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gradient-to-br hover:from-brand-blue hover:to-brand-purple hover:text-white hover:shadow-lg"
+                className="grid size-11 place-items-center rounded-full bg-blue-50 text-blue-600 ring-1 ring-blue-100 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gradient-to-br hover:from-brand-blue hover:to-brand-purple hover:text-white hover:shadow-lg"
               >
                 <Icon className="size-4" aria-hidden="true" />
               </a>

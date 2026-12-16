@@ -185,7 +185,7 @@ const POD_LAYERS: { label: string; body: ReactNode }[] = [
   {
     label: "The task",
     body: (
-      <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-brand-blue to-brand-purple p-4 text-white">
+      <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-blue-600 to-brand-purple p-4 text-white">
         <div>
           <p className="text-[10px] font-semibold tracking-wide uppercase opacity-80">From AI Upskilling</p>
           <p className="mt-0.5 text-base font-bold">Build a study-buddy chatbot</p>
@@ -353,7 +353,7 @@ const StageNav: FC<{ progress: MotionValue<number> }> = ({ progress }) => {
     <div aria-hidden="true" className={cn(CONTAINER, "mb-8")}>
       <div className="flex justify-between text-sm font-bold">
         {STAGES.map((stage, i) => (
-          <span key={stage.id} className={cn("transition-colors duration-300", i === active ? "text-brand-blue" : "text-slate-400")}>
+          <span key={stage.id} className={cn("transition-colors duration-300", i === active ? "text-blue-600" : "text-slate-500")}>
             {stage.step}
           </span>
         ))}
@@ -393,9 +393,10 @@ export const CoreLoop: FC = () => {
   }, [horizontal]);
 
   return (
-    <section aria-label="Group chats, Paddie Pods and check-ins" className="relative pt-20 pb-20 sm:pt-28 sm:pb-28">
+    <section id="how-it-works" aria-label="Group chats, Paddie Pods and check-ins" className="relative pt-20 pb-20 sm:pt-28 sm:pb-28">
       <div className={CONTAINER}>
         <SectionHeading
+          eyebrow="How it works"
           title={
             <>
               How a chat becomes a <span className="text-gradient motion-safe:animate-gradient-pan">task</span>
@@ -406,7 +407,7 @@ export const CoreLoop: FC = () => {
       </div>
 
       <div ref={trackRef} className="relative mt-16 sm:mt-20" style={horizontal ? { height: `${N * 100}vh` } : undefined}>
-        <div className={cn(horizontal && "sticky top-0 flex h-screen flex-col justify-center overflow-clip pt-16")}>
+        <div className={cn(horizontal && "sticky top-0 flex h-screen flex-col justify-center overflow-clip pt-16 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]")}>
           {horizontal && <StageNav progress={scrollYProgress} />}
           <motion.div
             style={horizontal ? { x, width: `${N * 100}%` } : undefined}
@@ -422,7 +423,7 @@ export const CoreLoop: FC = () => {
                     transition={{ duration: 0.8, ease: EASE }}
                     className={cn("text-center lg:text-left", i % 2 === 1 && "lg:order-last")}
                   >
-                    <p className="text-sm font-bold tracking-[0.14em] text-brand-blue uppercase">{step}</p>
+                    <p className="text-sm font-bold tracking-[0.14em] text-blue-600 uppercase">{step}</p>
                     <h3 className="mt-3 text-[1.75rem] leading-tight font-extrabold tracking-tight text-ink sm:text-4xl">
                       {title}
                     </h3>

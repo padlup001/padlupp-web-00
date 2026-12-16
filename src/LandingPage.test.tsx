@@ -44,7 +44,7 @@ function expectAuthLinks(container: HTMLElement) {
   }
 
   const signUpLinks = screen.getAllByRole("link", { name: "Sign Up" });
-  expect(signUpLinks).toHaveLength(5);
+  expect(signUpLinks).toHaveLength(4);
   for (const link of signUpLinks) {
     expect(link).toHaveAttribute("href", "https://app.padlupp.com/signup");
     expect(link).not.toHaveAttribute("target");
@@ -95,7 +95,7 @@ describe("campaign links", () => {
     window.history.replaceState(null, "", "/?utm_source=instagram&utm_campaign=launch&other=ignored");
     render(<LandingPage />);
     const links = screen.getAllByRole("link").filter((link) => link.getAttribute("href")?.startsWith("https://app.padlupp.com/"));
-    expect(links.length).toBe(7);
+    expect(links.length).toBe(6);
     for (const link of links) {
       const url = new URL(link.getAttribute("href")!);
       expect(url.searchParams.get("utm_source")).toBe("instagram");

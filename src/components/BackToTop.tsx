@@ -9,13 +9,22 @@ import {
 } from "framer-motion";
 import { ChevronUp } from "lucide-react";
 
-/** Floating button that appears after scrolling, with a ring showing page progress. */
+/**
+ * Floating button with a ring showing page progress. It shows only while the visitor
+ * scrolls up, past the first screens and away from the footer, so it does not cover text.
+ */
 export const BackToTop: FC = () => {
   const { scrollY, scrollYProgress } = useScroll();
   const reduce = useReducedMotion();
   const [visible, setVisible] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (y) => setVisible(y > 600));
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const previous = scrollY.getPrevious() ?? y;
+    const fromBottom = document.documentElement.scrollHeight - (y + window.innerHeight);
+    if (y < 1200 || fromBottom < 400) setVisible(false);
+    else if (y < previous - 4) setVisible(true);
+    else if (y > previous + 4) setVisible(false);
+  });
 
   return (
     <AnimatePresence>

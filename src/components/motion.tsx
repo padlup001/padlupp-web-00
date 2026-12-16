@@ -5,7 +5,8 @@ import { cn } from "../utils/cn";
 
 export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export const VIEWPORT = { once: true, amount: 0.2 } as const;
+/** Reveal content just before it scrolls into view, so the visitor never sees an empty area. */
+export const VIEWPORT = { once: true, amount: 0, margin: "0px 0px 15% 0px" } as const;
 
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 32 },

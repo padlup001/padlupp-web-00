@@ -8,7 +8,6 @@ import { Hero } from "./sections/Hero";
 import { GoalMarquee } from "./sections/GoalMarquee";
 import { CoreLoop } from "./sections/CoreLoop";
 import { WhyPadlupp } from "./sections/WhyPadlupp";
-import { HowItWorks } from "./sections/HowItWorks";
 import { Tools } from "./sections/Tools";
 import { Community } from "./sections/Community";
 import { Testimonials } from "./sections/Testimonials";
@@ -34,7 +33,6 @@ export const LandingPage: FC = () => (
         <Hero />
         <GoalMarquee />
         <CoreLoop />
-        <HowItWorks />
         <WhyPadlupp />
         <Tools />
         <Community />
