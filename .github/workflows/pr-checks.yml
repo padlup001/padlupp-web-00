@@ -1,14 +1,9 @@
 name: Checks
 
-# Tests and builds the landing page on pull requests and on main.
-# This workflow never deploys and needs no secrets.
-# Lint is not run yet: the existing code has lint errors. Add `npm run lint`
-# here once `npm run lint` passes locally.
+# Pull requests never deploy. The production workflow tests main before publishing.
 
 on:
   pull_request:
-    branches: [main]
-  push:
     branches: [main]
   workflow_dispatch:
 
@@ -40,6 +35,12 @@ jobs:
 
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
+
+      - name: Check the marketing controller's identity restrictions
+        run: /usr/bin/python3 -B -m unittest discover -s deployment
+
+      - name: Lint
+        run: npm run lint
 
       - name: Run tests
         run: npx vitest run --environment jsdom

@@ -5,8 +5,8 @@ Its *Sign in* / *Sign up* buttons link to the web app at
 `https://app.padlupp.com` (constants in `src/appLinks.ts`). The web app and the
 backend API are separate repositories.
 
-**Nothing deploys this repository automatically.** A merged change goes live
-only when someone uploads a new build to the server (steps in `DEPLOYING.md`).
+**Merges to main trigger production deployment** after tests and a verified
+build. See `DEPLOYING.md` for the release and rollback procedures.
 Never push to `main`; work on a branch and open a pull request.
 
 ## Commands
@@ -16,7 +16,7 @@ npm install
 npm run dev                          # http://localhost:5173
 npx vitest run --environment jsdom   # tests (src/LandingPage.test.tsx)
 npm run build                        # tsc -b + vite build into dist/
-npm run lint                         # currently fails on existing code
+npm run lint
 ```
 
 ## Stack and layout

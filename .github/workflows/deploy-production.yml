@@ -1,0 +1,152 @@
+name: Deploy marketing production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketing-production-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'padlup001/padlupp-web-00' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      sha256: ${{ steps.package.outputs.sha256 }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the exact triggering commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Configure the canonical release branch and remote
+        run: |
+          git checkout -B main "$GITHUB_SHA"
+          git remote add padlupp https://github.com/padlup001/padlupp-web-00.git
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Check the marketing controller's identity restrictions
+        run: /usr/bin/python3 -B -m unittest discover -s deployment
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test the landing page and deployment source checks
+        run: npm test -- --run
+
+      - name: Build and package only the verified static site
+        id: package
+        run: |
+          set -euo pipefail
+          if ! npm run release:build; then
+            latest="$(git ls-remote --exit-code padlupp refs/heads/main | cut -f1)"
+            if [[ "$latest" =~ ^[a-f0-9]{40}$ && "$latest" != "$GITHUB_SHA" ]]; then
+              echo "Skipped: main has advanced." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            exit 1
+          fi
+          test -s dist/index.html
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const source = JSON.parse(readFileSync('deployment-source.json', 'utf8'));
+          const commit = process.env.GITHUB_SHA;
+          writeFileSync('dist/.deployment-source.json', JSON.stringify({ ...source, commit }) + '\n', { flag: 'wx' });
+          NODE
+          archive="$RUNNER_TEMP/marketing.tar.gz"
+          tar -czf "$archive" -C dist .
+          echo "sha256=$(sha256sum "$archive" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Pass the static archive to the isolated deployment job
+        if: steps.package.outputs.sha256 != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: marketing-${{ github.sha }}
+          path: ${{ runner.temp }}/marketing.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          overwrite: true
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.sha256 != '' && github.repository == 'padlup001/padlupp-web-00' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Download the tested archive from this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: marketing-${{ github.sha }}
+          path: ${{ runner.temp }}
+          digest-mismatch: error
+
+      - name: Verify checksum and current main
+        id: verify
+        env:
+          EXPECTED: ${{ needs.build.outputs.sha256 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "$EXPECTED" "$RUNNER_TEMP/marketing.tar.gz" | sha256sum --check
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          [[ "$latest" =~ ^[a-f0-9]{40}$ ]]
+          if [[ "$latest" == "$GITHUB_SHA" ]]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipped: main advanced to $latest." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publish through the marketing-only controller
+        if: steps.verify.outputs.current == 'true'
+        env:
+          HOST: ${{ secrets.PADLUPP_DEPLOY_HOST }}
+          SSH_KEY: ${{ secrets.PADLUPP_DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.PADLUPP_DEPLOY_KNOWN_HOSTS }}
+          CHECKSUM: ${{ needs.build.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          host="$(printf '%s' "$HOST" | tr -d '\r\n')"
+          [[ "$host" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]+$ && -n "$SSH_KEY" && -n "$KNOWN_HOSTS" ]]
+          temp_dir="$(mktemp -d "$RUNNER_TEMP/marketing-deploy.XXXXXXXX")"
+          trap 'rm -f "$temp_dir/key" "$temp_dir/known_hosts"; rmdir "$temp_dir"' EXIT
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$temp_dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > "$temp_dir/known_hosts"
+
+          # Bind the short-lived GitHub identity to the exact bytes being sent.
+          proof="$(curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=padlupp-marketing-$CHECKSUM" | jq -er .value)"
+          echo "::add-mask::$proof"
+          { printf '%s\n' "$proof"; cat "$RUNNER_TEMP/marketing.tar.gz"; } |
+            ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 \
+              -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$temp_dir/known_hosts" \
+              -o GlobalKnownHostsFile=/dev/null -o ServerAliveInterval=15 -o ServerAliveCountMax=20 \
+              -i "$temp_dir/key" "padlupp-deploy@$host" "deploy $GITHUB_SHA $CHECKSUM"
+          echo "Published $GITHUB_SHA to https://www.padlupp.com/ (SHA-256: $CHECKSUM)." >> "$GITHUB_STEP_SUMMARY"
