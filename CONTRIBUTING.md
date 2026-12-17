@@ -11,7 +11,7 @@ changes need making in both. Check changes at phone and desktop widths.
 
 | Part of the product | Lives at | Deploys |
 |---|---|---|
-| **Landing page (this repository)** | `padlupp.com` | **Manually (no automation)** |
+| **Landing page (this repository)** | `padlupp.com` | Automatically on pushes to `main` |
 | Web app | `app.padlupp.com` | Automatically on merge to `main` |
 | Backend API | `api.padlupp.com` | Automatically on merge to `main` |
 
@@ -23,10 +23,8 @@ All three run on one DigitalOcean server behind Nginx.
    get a review before merging.
 2. **Wait for the green tick.** The *Checks* workflow runs the tests and the
    production build on every pull request.
-3. **Merging does not publish the site.** Nothing deploys this repository
-   automatically; whoever manages the server uploads a new build
-   (see [DEPLOYING.md](DEPLOYING.md)). Tell them
-   when a change is merged and ready to go live.
+3. **Merging triggers production.** Monitor the *Deploy marketing production*
+   workflow for the merge commit (see [DEPLOYING.md](DEPLOYING.md)).
 4. **Never commit secrets.** Anything in this site is visible to every
    visitor, so it must not contain API secret keys.
 
@@ -48,8 +46,7 @@ npx vitest run --environment jsdom
 npm run build
 ```
 
-`npm run lint` currently reports errors in existing code. Fixing those is a
-good first task; once it passes, add it to `.github/workflows/pr-checks.yml`.
+Run `npm run lint` too. For controller tests see [DEPLOYING.md](DEPLOYING.md).
 
 ## Making a change, step by step
 
@@ -62,7 +59,7 @@ git push -u origin feature/short-description
 ```
 
 Then open a pull request on GitHub, wait for the checks and a review, merge,
-and ask for the new build to be published.
+and verify the automatic release.
 
 ## Notes
 

@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --mode development",
     "build": "tsc -b && vite build --mode production",
+    "verify:deployment-source": "node scripts/verify-deployment-source.mjs",
+    "release:build": "npm run verify:deployment-source && npm run build",
     "build:dev": "tsc -b && vite build --mode development",
     "lint": "eslint .",
     "test": "vitest --environment jsdom",

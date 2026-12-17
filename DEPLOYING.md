@@ -1,115 +1,66 @@
-# Deploying the landing page
+# Marketing production releases
 
-Nothing deploys this repository automatically. Merging to `main` does **not**
-change `padlupp.com`: someone has to build the site and upload it to the
-server by hand.
+Pushes to `main` in `padlup001/padlupp-web-00` trigger
+[Deploy marketing production](https://github.com/padlup001/padlupp-web-00/actions/workflows/deploy-production.yml).
+Pull requests run Checks only. Neither forks, tags nor feature branches deploy.
+For a retry, select **Run workflow** on **main**. The site is served by Nginx
+at https://padlupp.com and https://www.padlupp.com, not GitHub Pages.
 
-The landing page is a static site. `npm run build` produces a `dist/` folder of
-HTML, JS, CSS and images, and Nginx serves that folder for `padlupp.com` and
-`www.padlupp.com`. The site shares one DigitalOcean server with the web app and
-the backend API, which deploy themselves, so take care to touch only the
-landing page's folder.
+## Release path
 
-## You need
+1. A GitHub-hosted runner checks out the triggering commit, installs the
+   lockfile on Node 22, runs the identity tests, lint and Vitest, and runs
+   `npm run release:build`. The source check requires a clean checkout of
+   current canonical main. No deployment credentials are used in the build.
+2. Only the static `dist/` archive (including a source manifest) crosses to
+   the deployment runner. The artifact expires after one day. That runner
+   does not check out or execute project code. It checks SHA-256, checks
+   current main again and requests a short-lived GitHub OIDC token with the
+   archive digest in its audience. A newer push supersedes queued releases;
+   in-progress releases are not cancelled.
+3. The SSH transport key is limited to a single forced command. The server
+   independently checks the GitHub signature, token lifetime, audience,
+   repository and owner IDs, ref, event, workflow, SHA and current public
+   GitHub main. The SSH key alone cannot authorize an upload. The controller
+   checks the archive checksum, path safety and canonical source manifest.
+4. The controller serializes activation with other releases, preserves hashed
+   assets from the previous site, saves the previous target and Nginx config,
+   and atomically switches only the marketing link. A failed activation
+   health check restores the previous site. Marketing never writes application
+   data, uploads or database migrations.
 
-- Node.js 22 and npm, and Git.
-- SSH access to the server, plus a user that can write to the landing page's
-  web root (or `sudo`).
+## Operations
 
-## 1. Build from an up-to-date `main`
+- Monitor the run summary and check both live domains, the account links and
+  the cookie banner. On the server, compare the commit in
+  `/var/lib/padlupp-deploy/state/marketing.json` to the resolved
+  `/var/lib/padlupp-deploy/current/marketing` link. Protected logs live under
+  `/var/log/padlupp-deploy`. Backups live under `/var/backups/padlupp-auto`.
+- To roll back a healthy but unwanted change, revert it through a reviewed
+  pull request. This produces a new verified main release. Do not overwrite
+  a release directory or restore application data. Failed candidates are
+  preserved for inspection; use a new commit if the candidate already exists.
+- Monitor disk space. Releases and backups are retained on the host. The
+  controller refuses deployments below its 2 GiB reserve.
+- Anyone able to merge to main can change production code. Review workflow
+  edits carefully. The server enforces the branch restriction, not an
+  unprotected GitHub environment.
 
-```bash
-git checkout main && git pull
-```
+## Administrator setup
 
-```bash
-npm ci
-```
+Repository Actions secrets: `PADLUPP_DEPLOY_HOST`, `PADLUPP_DEPLOY_KNOWN_HOSTS`
+(independently pinned host key) and `PADLUPP_DEPLOY_SSH_KEY` (dedicated
+marketing transport key only). Do not use an admin, backend or web key.
+Use a separate host-pinned SSH connection for administration.
 
-```bash
-npx vitest run --environment jsdom && npm run build
-```
-
-Only continue if the tests pass and the build prints `✓ built`. The site is now
-in `dist/`. To look at it before uploading:
-
-```bash
-npx vite preview
-```
-
-## 2. Find the web root on the server (first time only)
-
-On the server, find the folder Nginx serves `padlupp.com` from:
-
-```bash
-grep -n "server_name\|root" /etc/nginx/sites-enabled/*
-```
-
-Look for the `root` line in the server block whose `server_name` is
-`padlupp.com` / `www.padlupp.com` (probably in a site file called
-`padluppsite`). The steps below call that folder `<WEB_ROOT>`.
-
-Do not use the web app's or the API's folders, and do not touch
-`/var/www/padlupp-releases/` or `/var/lib/padlupp-deploy/`: those belong to
-their automatic deployments.
-
-Once you know `<WEB_ROOT>`, write it down here so the next person doesn't have
-to look it up.
-
-## 3. Back up what's live
-
-On the server:
-
-```bash
-sudo cp -a <WEB_ROOT> <WEB_ROOT>.bak-$(date +%Y%m%d-%H%M)
-```
-
-## 4. Upload the new build
-
-From your computer, in this repository:
-
-```bash
-rsync -avz --delete dist/ <user>@<server>:<WEB_ROOT>/
-```
-
-- The trailing slashes matter: they copy the *contents* of `dist/` into
-  `<WEB_ROOT>`.
-- `--delete` removes old hashed files (`assets/index-xxxx.js`) that the new
-  build no longer uses. Double-check `<WEB_ROOT>` before running it, because it
-  deletes anything in that folder that isn't in `dist/`.
-- If your SSH user can't write to `<WEB_ROOT>`, upload to a temporary folder
-  first, then copy it into place on the server:
-
-  ```bash
-  rsync -avz --delete dist/ <user>@<server>:/tmp/padlupp-landing/
-  ```
-
-  ```bash
-  sudo rsync -a --delete /tmp/padlupp-landing/ <WEB_ROOT>/
-  ```
-
-There's no need to reload Nginx: it serves the new files straight away. Only if
-you changed the Nginx config, check and reload it:
-
-```bash
-sudo nginx -t && sudo systemctl reload nginx
-```
-
-## 5. Check it's live
-
-Open `https://padlupp.com` and `https://www.padlupp.com` in a private window, on
-a phone and on a laptop, and check that:
-
-- the new content shows (hard-refresh if you see the old page);
-- the *Sign up* and *Sign in* buttons go to `https://app.padlupp.com`;
-- the cookie banner appears, and the browser console shows no errors.
-
-## Rolling back
-
-Copy the backup from step 3 back over the web root:
-
-```bash
-sudo rsync -a --delete <WEB_ROOT>.bak-YYYYMMDD-HHMM/ <WEB_ROOT>/
-```
-
-Old backups aren't cleaned up automatically; delete ones you no longer need.
+The root-owned copy of `deployment/marketing_entry.py` is installed separately
+under `/usr/local/libexec/padlupp-deploy/`. Test it with Python 3.12, PyJWT
+and cryptography: `python3 -B -m unittest discover -s deployment`. Its forced
+SSH command uses isolated system Python as the restricted deployment account.
+It calls the existing controller only for the marketing target. The controller
+requires an initialized marketing link pointing at the last healthy static
+release, a matching Nginx root and an accessible marketing releases directory.
+The server must be able to reach GitHub's public Git and OIDC endpoints.
+Changes to host configuration and the installed verifier are never applied
+by the workflow; coordinate any changes to the verifier or workflow identity
+with a server administrator before merging.
