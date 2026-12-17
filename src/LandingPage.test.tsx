@@ -76,6 +76,20 @@ describe("marketing app entry points", () => {
     );
   });
 
+  it("closes the mobile menu before the browser follows a section link", () => {
+    const { container } = render(<LandingPage />);
+    const toggle = screen.getByRole("button", { name: "Open menu" });
+    fireEvent.click(toggle);
+
+    const menu = screen.getByRole("navigation", { name: "Sections (mobile)" });
+    const link = within(menu).getByRole("link", { name: "Check-ins" });
+    expect(link).toHaveAttribute("href", "#check-ins");
+    expect(container.querySelector("#check-ins")).toBeInTheDocument();
+    expect(fireEvent.click(link)).toBe(true);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(menu).not.toBeInTheDocument();
+  });
+
   it("keeps app links when switching between desktop and mobile layouts", () => {
     vi.stubGlobal("innerWidth", 1280);
     const { container } = render(<LandingPage />);
